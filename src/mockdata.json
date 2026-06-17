@@ -1,0 +1,316 @@
+{
+  "profile": {
+    "name": "Arjun Mehta",
+    "year": "Senior • Computer Science",
+    "hostel": "SR Hostel",
+    "room": "Room 402",
+    "earnings": 12450,
+    "karma": 942,
+    "avatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150"
+  },
+  "marketplace": [
+    {
+      "id": "m1",
+      "title": "Sony WH-1000XM4 Noise Canceling",
+      "price": 18500,
+      "hostel": "SR Hostel",
+      "condition": "Like New",
+      "category": "Electronics",
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+      "description": "Perfect condition headphones. Used for one semester. Comes with the original carrying case and airplane adapter. Battery life is still amazing (30+ hours). Selling because I upgraded to the XM5s.",
+      "sellerName": "Aryan Sharma",
+      "sellerRating": "4.9",
+      "sellerDeals": 12,
+      "sellerAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "m2",
+      "title": "Academic Study Desk",
+      "price": 450,
+      "hostel": "Ganga Bhawan",
+      "condition": "Used",
+      "category": "Dorm Gear",
+      "image": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=500",
+      "description": "Sturdy wooden table, perfect for studying in hostel rooms. Has a small drawer for stationaries. Slightly scratched on the side but fully stable.",
+      "sellerName": "Rohan Verma",
+      "sellerRating": "4.5",
+      "sellerDeals": 6,
+      "sellerAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "m3",
+      "title": "Smeg Kettle (1.5L)",
+      "price": 600,
+      "hostel": "Krishna Bhawan",
+      "condition": "Like New",
+      "category": "Dorm Gear",
+      "image": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500",
+      "description": "1.5 Litre electric boiler, super fast boiling for Maggi, tea, and coffee. Overheating auto cut-off. Used for 3 months, original box included.",
+      "sellerName": "Sneha Patel",
+      "sellerRating": "4.8",
+      "sellerDeals": 8,
+      "sellerAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "m4",
+      "title": "Keychron Mechanical Keyboard",
+      "price": 2200,
+      "hostel": "SR Hostel",
+      "condition": "Like New",
+      "category": "Electronics",
+      "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500",
+      "description": "Keychron K2 Wireless Keyboard with Brown tactile switches. Bluetooth works with up to 3 devices. White LED backlight. Comes with keycap puller.",
+      "sellerName": "Karan Johar",
+      "sellerRating": "4.7",
+      "sellerDeals": 14,
+      "sellerAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "m5",
+      "title": "Oversized Cozy Hoodie",
+      "price": 1100,
+      "hostel": "Meera Bhawan",
+      "condition": "Fair",
+      "category": "Books",
+      "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500",
+      "description": "Super soft, aesthetic grey hoodie. Size L, fits oversized. Perfect for winter night study sessions. No stains or tears.",
+      "sellerName": "Isha Paul",
+      "sellerRating": "4.6",
+      "sellerDeals": 4,
+      "sellerAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100",
+      "status": "ACTIVE"
+    }
+  ],
+  "rentals": [
+    {
+      "id": "r1",
+      "title": "Scientific Calculator CASIO",
+      "pricePerDay": 20,
+      "securityDeposit": 200,
+      "hostel": "Hostel A (Ground Fl)",
+      "status": "Available Now",
+      "category": "Academic",
+      "image": "https://images.unsplash.com/photo-1629197522339-fb1d609210c4?w=500"
+    },
+    {
+      "id": "r2",
+      "title": "Induction Plate (1500W)",
+      "pricePerDay": 250,
+      "securityDeposit": 1000,
+      "hostel": "SR Hostel",
+      "status": "Next: 6 PM",
+      "category": "Utility",
+      "image": "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=500"
+    },
+    {
+      "id": "r3",
+      "title": "HP DeskJet Printer",
+      "pricePerDay": 50,
+      "securityDeposit": 800,
+      "hostel": "Boys Hostel 2",
+      "status": "Available Now",
+      "category": "Electronics",
+      "image": "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=500"
+    },
+    {
+      "id": "r4",
+      "title": "Lab Coat (Medium)",
+      "pricePerDay": 15,
+      "securityDeposit": 150,
+      "hostel": "SR Hostel",
+      "status": "Available Now",
+      "category": "Academic",
+      "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=500"
+    },
+    {
+      "id": "r5",
+      "title": "Folding Study Table",
+      "pricePerDay": 30,
+      "securityDeposit": 300,
+      "hostel": "Hostel C",
+      "status": "Until Monday",
+      "category": "Utility",
+      "image": "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?w=500"
+    }
+  ],
+  "gigs": [
+    {
+      "id": "g1",
+      "title": "Pick up Mess parcel",
+      "from": "Main Mess Hall",
+      "to": "BH-1, Room 402",
+      "fee": 40,
+      "status": "Pending",
+      "userName": "Arjun M.",
+      "userAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100",
+      "time": "5m ago",
+      "category": "Food"
+    },
+    {
+      "id": "g2",
+      "title": "Laundry Drop-off",
+      "from": "GH-2 Entrance",
+      "to": "Sparkle Dry Cleaners",
+      "fee": 60,
+      "status": "Picked Up",
+      "userName": "Sanya K.",
+      "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100",
+      "time": "12m ago",
+      "category": "Laundry"
+    },
+    {
+      "id": "g3",
+      "title": "Print Lab Reports (15 pgs)",
+      "from": "Library Cyber Cafe",
+      "to": "BH-3, Security Desk",
+      "fee": 35,
+      "status": "Pending",
+      "userName": "Rahul V.",
+      "userAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100",
+      "time": "20m ago",
+      "category": "Stationery"
+    },
+    {
+      "id": "g4",
+      "title": "Medicine from Gate 2",
+      "from": "Apollo Pharmacy Gate 2",
+      "to": "GH-1 Reception",
+      "fee": 50,
+      "status": "Pending",
+      "userName": "Isha P.",
+      "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100",
+      "time": "32m ago",
+      "category": "Utility"
+    }
+  ],
+  "skills": {
+    "experts": [
+      {
+        "id": "s1",
+        "name": "Arjun Mehta",
+        "year": "3rd Year, CSE",
+        "rating": "4.9",
+        "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100",
+        "teaching": "React & Node.js",
+        "wants": "Guitar Lessons"
+      },
+      {
+        "id": "s2",
+        "name": "Priya Sharma",
+        "year": "2nd Year, Math",
+        "rating": "4.8",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100",
+        "teaching": "Calculus III",
+        "wants": "Coffee / Meal Swaps"
+      },
+      {
+        "id": "s3",
+        "name": "Kevin George",
+        "year": "4th Year, Design",
+        "rating": "5.0",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100",
+        "teaching": "UI/UX & Figma",
+        "wants": "Python Tutoring"
+      }
+    ],
+    "matches": [
+      {
+        "id": "sm1",
+        "name": "Ananya R.",
+        "hostel": "NBH Hostel",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100",
+        "need": "Linear Algebra Prep",
+        "trade": "Homemade Brownies",
+        "time": "15m ago"
+      },
+      {
+        "id": "sm2",
+        "name": "Rohan V.",
+        "hostel": "SR Hostel",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100",
+        "need": "Figma Prototyping",
+        "trade": "React Debugging",
+        "time": "1h ago"
+      },
+      {
+        "id": "sm3",
+        "name": "Sneha K.",
+        "hostel": "Girls Hostel 2",
+        "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100",
+        "need": "Guitar Basics",
+        "trade": "Cafe Voucher",
+        "time": "3h ago"
+      }
+    ]
+  },
+  "lostAndFound": [
+    {
+      "id": "lf1",
+      "title": "AirPods Pro 2",
+      "location": "Central Library",
+      "time": "2 hours ago",
+      "securityQuestion": "Tell me the color of the protective case to claim.",
+      "ownerAnswer": "Green",
+      "type": "Found"
+    },
+    {
+      "id": "lf2",
+      "title": "Grey North Face Hoodie",
+      "location": "Mess Hall Area",
+      "time": "4 hours ago",
+      "securityQuestion": "What size is the hoodie?",
+      "ownerAnswer": "XL",
+      "type": "Found"
+    },
+    {
+      "id": "lf3",
+      "title": "Silver Casio Watch",
+      "location": "Sports Complex",
+      "time": "Yesterday",
+      "securityQuestion": "Is it analog or digital?",
+      "ownerAnswer": "Analog",
+      "type": "Found"
+    }
+  ],
+  "chats": {
+    "aman": {
+      "partnerName": "Aman R.",
+      "partnerAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100",
+      "timeLeft": "23:54:12",
+      "itemName": "Noise NoiseTwo Headphone",
+      "itemPrice": 1200,
+      "itemType": "Marketplace",
+      "messages": [
+        {
+          "sender": "partner",
+          "text": "Hey! Is the NoiseTwo still available? I can pick it up from SR Hostel tonight.",
+          "time": "10:15 PM"
+        },
+        {
+          "sender": "me",
+          "text": "Yeah, it is. But I'm currently at the Library. Can we meet near the CCD outlet in 15 mins?",
+          "time": "10:17 PM"
+        },
+        {
+          "sender": "partner",
+          "text": "Perfect. I'm wearing a yellow hoodie so you can spot me easily.",
+          "time": "10:18 PM"
+        },
+        {
+          "sender": "me",
+          "text": "Great. I'll bring the case and the charging cable as well. See you there!",
+          "time": "10:20 PM"
+        },
+        {
+          "sender": "partner",
+          "text": "By the way, is the price firm at ₹1,200? Or can we do ₹1,000?",
+          "time": "10:22 PM"
+        }
+      ]
+    }
+  }
+}

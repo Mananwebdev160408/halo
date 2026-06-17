@@ -1,98 +1,114 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React from 'react';
+import { View, TouchableOpacity } from 'react-native';
+import { Plus } from 'lucide-react-native';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+// Import App Context
+import { AppContextProvider, useAppContext } from '../context/app-context';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
+// Import Common Layout & Modals
+import { HeaderBar } from '../components/common/header-bar';
+import { BottomNavBar } from '../components/common/bottom-nav-bar';
+import { LocationModal } from '../components/common/location-modal';
+
+// Import Feature Screens
+import { EmailVerifyScreen } from '../features/auth/email-verify-screen';
+import { OtpVerifyScreen } from '../features/auth/otp-verify-screen';
+import { ProfileSetupScreen } from '../features/auth/profile-setup-screen';
+import { DirectoryScreen } from '../features/dashboard/directory-screen';
+import { MarketplaceFeedScreen } from '../features/marketplace/marketplace-feed-screen';
+import { ProductDetailScreen } from '../features/marketplace/product-detail-screen';
+import { PostItemScreen } from '../features/marketplace/post-item-screen';
+import { RentalsFeedScreen } from '../features/rentals/rentals-feed-screen';
+import { RentalCalendarScreen } from '../features/rentals/rental-calendar-screen';
+import { GigsBoardScreen } from '../features/gigs/gigs-board-screen';
+import { PostNeedModal } from '../features/gigs/post-need-modal';
+import { SkillSwapScreen } from '../features/skills/skill-swap-screen';
+import { LostFoundScreen } from '../features/lost-found/lost-found-screen';
+import { ClaimModal } from '../features/lost-found/claim-modal';
+import { ChatScreen } from '../features/chat/chat-screen';
+import { ProfileScreen } from '../features/profile/profile-screen';
+
+function AppContent() {
+  const {
+    screen,
+    setScreen,
+    activeTab,
+    homeSubScreen,
+  } = useAppContext();
+
+  // Render standalone/modal full screens
+  if (screen === 'auth-email') {
+    return <EmailVerifyScreen />;
   }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
+  if (screen === 'auth-otp') {
+    return <OtpVerifyScreen />;
   }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+  if (screen === 'auth-profile') {
+    return <ProfileSetupScreen />;
+  }
+  if (screen === 'product-detail') {
+    return <ProductDetailScreen />;
+  }
+  if (screen === 'rental-calendar') {
+    return <RentalCalendarScreen />;
+  }
+  if (screen === 'chat-view') {
+    return <ChatScreen />;
+  }
+  if (screen === 'post-item') {
+    return <PostItemScreen />;
+  }
+  if (screen === 'lost-found') {
+    return <LostFoundScreen />;
+  }
+
+  // Render main Dashboard
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <View className="flex-1 bg-brand-charcoal text-white">
+      {/* Shared Header bar */}
+      <HeaderBar />
+
+      {/* Dynamic Tab Body */}
+      <View className="flex-1">
+        {activeTab === 'home' && homeSubScreen === 'directory' && <DirectoryScreen />}
+        {activeTab === 'home' && homeSubScreen === 'marketplace' && <MarketplaceFeedScreen />}
+        {activeTab === 'rentals' && <RentalsFeedScreen />}
+        {activeTab === 'gigs' && <GigsBoardScreen />}
+        {activeTab === 'swap' && <SkillSwapScreen />}
+        {activeTab === 'profile' && <ProfileScreen />}
+      </View>
+
+      {/* Shared Bottom Nav Bar */}
+      <BottomNavBar />
+
+      {/* Floating Add action */}
+      {activeTab !== 'profile' && (
+        <TouchableOpacity
+          onPress={() => {
+            if (activeTab === 'home' || activeTab === 'rentals' || activeTab === 'gigs') {
+              setScreen('post-item');
+            } else if (activeTab === 'swap') {
+              alert('Expert skill listing form opened.');
+            }
+          }}
+          className="absolute bottom-20 right-5 w-12 h-12 bg-brand-gold rounded-full items-center justify-center shadow-lg border border-brand-gold/20 z-40"
+        >
+          <Plus size={24} color="#000" />
+        </TouchableOpacity>
+      )}
+
+      {/* Modal overlays */}
+      <LocationModal />
+      <PostNeedModal />
+      <ClaimModal />
+    </View>
   );
 }
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+    <AppContextProvider>
+      <AppContent />
+    </AppContextProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
