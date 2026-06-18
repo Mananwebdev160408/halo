@@ -6,7 +6,7 @@ import { Card } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
 
 export function ProfileScreen() {
-  const { profileName, profilePhone, selectedYear, setScreen } = useAppContext();
+  const { profileName, profilePhone, selectedYear, setScreen, segment, setSegment } = useAppContext();
 
   const ledgers = [
     { title: 'Lab Manual Print Service', price: 150, date: 'OCT 24, 02:30 PM', type: 'in' },
@@ -33,6 +33,31 @@ export function ProfileScreen() {
           {selectedYear} • {profilePhone || '+91 98765 43210'}
         </Text>
         <Badge label="PRO VERIFIED" variant="gold" className="mt-2.5 px-3 py-1" />
+
+        {/* NEED / PROVIDE segment toggle */}
+        <View className="bg-brand-card border border-brand-border p-1 rounded-full flex-row w-60 mt-4">
+          <TouchableOpacity
+            onPress={() => setSegment('need')}
+            className={`flex-1 py-2 rounded-full items-center justify-center ${
+              segment === 'need' ? 'bg-brand-gray border border-brand-border' : ''
+            }`}
+          >
+            <Text className={`text-[10px] font-extrabold tracking-wider ${segment === 'need' ? 'text-brand-gold' : 'text-zinc-500'}`}>
+              NEED
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={() => setSegment('provide')}
+            className={`flex-1 py-2 rounded-full items-center justify-center ${
+              segment === 'provide' ? 'bg-brand-gray border border-brand-border' : ''
+            }`}
+          >
+            <Text className={`text-[10px] font-extrabold tracking-wider ${segment === 'provide' ? 'text-brand-gold' : 'text-zinc-500'}`}>
+              PROVIDE
+            </Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       {/* Stats row */}

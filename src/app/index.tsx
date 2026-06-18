@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import { Plus } from 'lucide-react-native';
+import { StatusBar } from 'expo-status-bar';
 
 // Import App Context
 import { AppContextProvider, useAppContext } from '../context/app-context';
@@ -79,11 +80,14 @@ function AppContent() {
     return <GigTrackerScreen />;
   }
 
+  const isYellowHeaderTab = ['home', 'rentals', 'gigs', 'swap'].includes(activeTab);
+
   // Render main Dashboard
   return (
     <View className="flex-1 bg-brand-charcoal text-white">
+      <StatusBar style={isYellowHeaderTab ? 'dark' : 'light'} />
       {/* Shared Header bar */}
-      <HeaderBar />
+      {!isYellowHeaderTab && <HeaderBar />}
 
       {/* Dynamic Tab Body */}
       <View className="flex-1">
