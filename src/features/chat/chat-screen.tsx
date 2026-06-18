@@ -115,6 +115,8 @@ export function ChatScreen() {
           className="flex-1 -mt-4 bg-brand-charcoal rounded-t-[32px] overflow-hidden"
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingTop: 20, paddingBottom: 40 }}
+          decelerationRate="normal"
+          scrollEventThrottle={16}
         >
           {/* Safety Advisory Banner */}
           <Card className="flex-row items-center mx-5 mb-5 p-4 bg-[#1E1E1E] border border-brand-border">
@@ -310,6 +312,8 @@ export function ChatScreen() {
         className="flex-1 px-4 w-full bg-brand-charcoal"
         contentContainerStyle={{ paddingBottom: 30, paddingTop: 15 }}
         showsVerticalScrollIndicator={false}
+        decelerationRate="normal"
+        scrollEventThrottle={16}
       >
         {/* Today separator */}
         <Text className="text-zinc-600 text-[9px] font-black uppercase tracking-widest text-center my-4">

@@ -15,7 +15,9 @@ export type ScreenState =
   | 'rental-manager'
   | 'expert-dashboard'
   | 'errands'
-  | 'gig-tracker';
+  | 'gig-tracker'
+  | 'edit-profile'
+  | 'account-settings';
 
 export type TabState = 'home' | 'rentals' | 'gigs' | 'swap' | 'profile';
 export type HomeSubScreenState = 'directory' | 'marketplace';
@@ -47,6 +49,10 @@ interface AppContextType {
   setFilterHostel: (hostel: string) => void;
   selectedYear: string;
   setSelectedYear: (year: string) => void;
+  profileRoom: string;
+  setProfileRoom: (room: string) => void;
+  profileCourse: string;
+  setProfileCourse: (course: string) => void;
 
   marketplaceItems: typeof mockDataRaw.marketplace;
   rentalItems: typeof mockDataRaw.rentals;
@@ -157,6 +163,8 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
   const [selectedHostel, setSelectedHostel] = useState('SR Hostel');
   const [filterHostel, setFilterHostel] = useState('All');
   const [selectedYear, setSelectedYear] = useState('2nd Year');
+  const [profileRoom, setProfileRoom] = useState('Room 402');
+  const [profileCourse, setProfileCourse] = useState('Computer Science');
 
   // App Global State
   const [marketplaceItems, setMarketplaceItems] = useState(mockDataRaw.marketplace);
@@ -395,6 +403,10 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
         setFilterHostel,
         selectedYear,
         setSelectedYear,
+        profileRoom,
+        setProfileRoom,
+        profileCourse,
+        setProfileCourse,
 
         marketplaceItems,
         rentalItems,

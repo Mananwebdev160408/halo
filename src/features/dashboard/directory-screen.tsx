@@ -140,6 +140,8 @@ export function DirectoryScreen() {
         className="flex-1 bg-brand-charcoal -mt-4 rounded-t-[32px] overflow-hidden"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingTop: 24, paddingBottom: 40 }}
+        decelerationRate="normal"
+        scrollEventThrottle={16}
       >
         <View className="px-5">
           {/* Banner Card */}

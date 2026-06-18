@@ -27,6 +27,8 @@ import { LostFoundScreen } from '../features/lost-found/lost-found-screen';
 import { ClaimModal } from '../features/lost-found/claim-modal';
 import { ChatScreen } from '../features/chat/chat-screen';
 import { ProfileScreen } from '../features/profile/profile-screen';
+import { EditProfileScreen } from '../features/profile/edit-profile-screen';
+import { AccountSettingsScreen } from '../features/profile/account-settings-screen';
 import { RentalManagerScreen } from '../features/rentals/rental-manager-screen';
 import { ExpertDashboardScreen } from '../features/skills/expert-dashboard-screen';
 import { ErrandsScreen } from '../features/gigs/errands-screen';
@@ -77,8 +79,14 @@ function AppContent() {
   if (screen === 'gig-tracker') {
     return <GigTrackerScreen />;
   }
+  if (screen === 'edit-profile') {
+    return <EditProfileScreen />;
+  }
+  if (screen === 'account-settings') {
+    return <AccountSettingsScreen />;
+  }
 
-  const isVioletHeaderTab = ['home', 'rentals', 'gigs', 'swap'].includes(activeTab);
+  const isVioletHeaderTab = ['home', 'rentals', 'gigs', 'swap', 'profile'].includes(activeTab);
 
   // Render main Dashboard
   return (
