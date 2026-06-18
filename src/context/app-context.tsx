@@ -176,9 +176,9 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
   const [showClaimModal, setShowClaimModal] = useState(false);
 
   // Filters
-  const [marketFilter, setMarketFilter] = useState('All');
+  const [marketFilter, setMarketFilter] = useState('ALL');
   const [marketSearch, setMarketSearch] = useState('');
-  const [rentalFilter, setRentalFilter] = useState('All');
+  const [rentalFilter, setRentalFilter] = useState('ALL');
 
   const [sortBy, setSortBy] = useState('newest');
   const [minPrice, setMinPrice] = useState('');

@@ -21,9 +21,9 @@ export function ProfileScreen() {
         <View className="relative">
           <Image
             source={{ uri: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150' }}
-            className="w-20 h-20 rounded-full border-2 border-brand-gold object-cover"
+            className="w-20 h-20 rounded-full border-2 border-brand-violet object-cover"
           />
-          <View className="absolute bottom-0 right-0 bg-brand-gold rounded-full w-5 h-5 items-center justify-center border-2 border-brand-charcoal">
+          <View className="absolute bottom-0 right-0 bg-brand-violet rounded-full w-5 h-5 items-center justify-center border-2 border-brand-charcoal">
             <Check size={10} color="#000" />
           </View>
         </View>
@@ -32,7 +32,7 @@ export function ProfileScreen() {
         <Text className="text-zinc-400 text-xs mt-1">
           {selectedYear} • {profilePhone || '+91 98765 43210'}
         </Text>
-        <Badge label="PRO VERIFIED" variant="gold" className="mt-2.5 px-3 py-1" />
+        <Badge label="PRO VERIFIED" variant="violet" className="mt-2.5 px-3 py-1" />
 
         {/* NEED / PROVIDE segment toggle */}
         <View className="bg-brand-card border border-brand-border p-1 rounded-full flex-row w-60 mt-4">
@@ -42,7 +42,7 @@ export function ProfileScreen() {
               segment === 'need' ? 'bg-brand-gray border border-brand-border' : ''
             }`}
           >
-            <Text className={`text-[10px] font-extrabold tracking-wider ${segment === 'need' ? 'text-brand-gold' : 'text-zinc-500'}`}>
+            <Text className={`text-[10px] font-extrabold tracking-wider ${segment === 'need' ? 'text-brand-violet' : 'text-zinc-500'}`}>
               NEED
             </Text>
           </TouchableOpacity>
@@ -53,7 +53,7 @@ export function ProfileScreen() {
               segment === 'provide' ? 'bg-brand-gray border border-brand-border' : ''
             }`}
           >
-            <Text className={`text-[10px] font-extrabold tracking-wider ${segment === 'provide' ? 'text-brand-gold' : 'text-zinc-500'}`}>
+            <Text className={`text-[10px] font-extrabold tracking-wider ${segment === 'provide' ? 'text-brand-violet' : 'text-zinc-500'}`}>
               PROVIDE
             </Text>
           </TouchableOpacity>
@@ -68,7 +68,7 @@ export function ProfileScreen() {
         </Card>
         <Card className="flex-1 p-4 bg-brand-card">
           <Text className="text-zinc-400 text-[9px] font-bold uppercase text-left">Reputation Karma</Text>
-          <Text className="text-brand-gold text-lg font-black mt-1 text-left">942</Text>
+          <Text className="text-brand-violet text-lg font-black mt-1 text-left">942</Text>
         </Card>
       </View>
 
@@ -85,7 +85,7 @@ export function ProfileScreen() {
         >
           <View className="flex-row items-center">
             <View className="w-10 h-10 rounded-full bg-brand-card border border-brand-border items-center justify-center">
-              <MessageSquare size={18} color="#DF9B31" />
+              <MessageSquare size={18} color="#7C3AED" />
             </View>
             <View className="ml-3 items-start">
               <Text className="text-white text-xs font-bold">DualSense Wireless Controller</Text>
@@ -118,7 +118,7 @@ export function ProfileScreen() {
             <View className="w-8 h-8 rounded-full bg-brand-charcoal items-center justify-center border border-brand-border">
               <ArrowUpRight
                 size={14}
-                color={ledger.type === 'in' ? '#DF9B31' : '#E05A47'}
+                color={ledger.type === 'in' ? '#7C3AED' : '#E05A47'}
                 style={{ transform: [{ rotate: ledger.type === 'in' ? '0deg' : '90deg' }] }}
               />
             </View>
@@ -129,7 +129,7 @@ export function ProfileScreen() {
           </View>
           <Text
             className={`text-xs font-extrabold ${
-              ledger.type === 'in' ? 'text-brand-gold' : 'text-zinc-500'
+              ledger.type === 'in' ? 'text-brand-violet' : 'text-zinc-500'
             }`}
           >
             {ledger.type === 'in' ? '+' : '-'}₹{Math.abs(ledger.price)}

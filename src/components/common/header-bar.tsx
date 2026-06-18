@@ -11,8 +11,8 @@ export function HeaderBar() {
     <SafeAreaView edges={['top']} className="bg-brand-charcoal border-b border-brand-border pb-3">
       <View className="flex-row justify-between items-center px-5 py-2.5">
         <View className="flex-row items-center">
-          <View className="w-8 h-8 rounded-lg bg-brand-gold/10 border border-brand-gold/30 items-center justify-center mr-2.5">
-            <Layers size={16} color="#DF9B31" />
+          <View className="w-8 h-8 rounded-lg bg-brand-violet/10 border border-brand-violet/30 items-center justify-center mr-2.5">
+            <Layers size={16} strokeWidth={1.6} color="#7C3AED" />
           </View>
           <Text className="text-lg font-black text-white tracking-tight uppercase">
             Halo
@@ -23,9 +23,9 @@ export function HeaderBar() {
           onPress={() => setShowLocationModal(true)}
           className="flex-row items-center bg-brand-card border border-brand-border px-3 py-1.5 rounded-full"
         >
-          <MapPin size={12} color="#DF9B31" />
+          <MapPin size={12} strokeWidth={1.6} color="#7C3AED" />
           <Text className="text-white text-xs font-extrabold ml-1.5 mr-1">{filterHostel}</Text>
-          <ChevronDown size={12} color="#71717A" />
+          <ChevronDown size={12} strokeWidth={1.6} color="#71717A" />
         </TouchableOpacity>
       </View>
 
@@ -37,7 +37,7 @@ export function HeaderBar() {
               segment === 'need' ? 'bg-brand-gray border border-brand-border' : ''
             }`}
           >
-            <Text className={`text-xs font-extrabold tracking-wider ${segment === 'need' ? 'text-brand-gold' : 'text-zinc-500'}`}>
+            <Text className={`text-xs font-extrabold tracking-wider ${segment === 'need' ? 'text-brand-violet' : 'text-zinc-500'}`}>
               NEED
             </Text>
           </TouchableOpacity>
@@ -48,7 +48,7 @@ export function HeaderBar() {
               segment === 'provide' ? 'bg-brand-gray border border-brand-border' : ''
             }`}
           >
-            <Text className={`text-xs font-extrabold tracking-wider ${segment === 'provide' ? 'text-brand-gold' : 'text-zinc-500'}`}>
+            <Text className={`text-xs font-extrabold tracking-wider ${segment === 'provide' ? 'text-brand-violet' : 'text-zinc-500'}`}>
               PROVIDE
             </Text>
           </TouchableOpacity>

@@ -62,7 +62,7 @@ export function RentalManagerScreen() {
 
         {/* List a New Asset form card */}
         {showForm ? (
-          <Card className="mb-6 p-5 relative border border-brand-gold/30">
+          <Card className="mb-6 p-5 relative border border-brand-violet/30">
             <TouchableOpacity
               onPress={() => setShowForm(false)}
               className="absolute top-4 right-4 w-7 h-7 bg-brand-charcoal border border-brand-border rounded-full items-center justify-center"
@@ -120,10 +120,10 @@ export function RentalManagerScreen() {
                     key={cat}
                     onPress={() => setCategory(cat)}
                     className={`flex-1 py-2 rounded-xl border items-center justify-center ${
-                      active ? 'border-brand-gold bg-brand-gold/10' : 'border-brand-border bg-brand-charcoal'
+                      active ? 'border-brand-violet bg-brand-violet/10' : 'border-brand-border bg-brand-charcoal'
                     }`}
                   >
-                    <Text className={`text-[10px] font-bold ${active ? 'text-brand-gold' : 'text-zinc-400'}`}>
+                    <Text className={`text-[10px] font-bold ${active ? 'text-brand-violet' : 'text-zinc-400'}`}>
                       {cat}
                     </Text>
                   </TouchableOpacity>
@@ -170,7 +170,7 @@ export function RentalManagerScreen() {
               </View>
               <Badge
                 label={item.status}
-                variant={item.status.includes('Available') ? 'gold' : 'outline'}
+                variant={item.status.includes('Available') ? 'emerald' : 'outline'}
               />
             </Card>
           ))

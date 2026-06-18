@@ -3,7 +3,7 @@ import { View, Text } from 'react-native';
 
 interface BadgeProps {
   label: string;
-  variant?: 'solid' | 'outline' | 'accent' | 'gold';
+  variant?: 'solid' | 'outline' | 'accent' | 'violet';
   className?: string;
   textClassName?: string;
 }
@@ -25,9 +25,9 @@ export function Badge({ label, variant = 'outline', className = '', textClassNam
       badgeStyle += 'bg-brand-red/10 border-brand-red/25 ';
       textStyle += 'text-brand-red ';
       break;
-    case 'gold':
-      badgeStyle += 'bg-brand-gold/10 border-brand-gold/25 ';
-      textStyle += 'text-brand-gold ';
+    case 'violet':
+      badgeStyle += 'bg-brand-violet/10 border-brand-violet/25 ';
+      textStyle += 'text-brand-violet ';
       break;
   }
 

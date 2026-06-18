@@ -29,7 +29,7 @@ export function MarketplaceFeedScreen() {
 
   // Filter products for marketplace
   const filteredProducts = marketplaceItems
-    .filter((item) => marketFilter === 'All' || item.category === marketFilter)
+    .filter((item) => marketFilter === 'ALL' || item.category.toUpperCase() === marketFilter)
     .filter((item) => item.title.toLowerCase().includes(marketSearch.toLowerCase()))
     .filter((item) => {
       if (filterHostel === 'All' || !filterHostel) return true;
@@ -56,30 +56,30 @@ export function MarketplaceFeedScreen() {
     });
   }
 
-  const categories = ['All', 'Electronics', 'Books', 'Dorm Gear'];
+  const categories = ['ALL', 'ELECTRONICS', 'BOOKS', 'DORM GEAR'];
 
   // Common Header Panel
-  const renderYellowHeader = (headline: string) => (
-    <View className="bg-[#eeb13d] px-5 pb-6" style={{ paddingTop: insets.top + 10 }}>
+  const renderVioletHeader = (headline: string) => (
+    <View className="bg-[#7C3AED] px-5 pb-6" style={{ paddingTop: insets.top + 10 }}>
       {/* Top greeting + Location / Filter */}
       <View className="flex-row justify-between items-center mb-4">
         <View className="flex-row items-center">
           <View className="items-start">
-            <Text className="text-[#121212]/75 text-xs font-semibold uppercase tracking-wider">Halo</Text>
-            <Text className="text-[#121212] text-lg font-black mt-0.5">Hello, {profileName || 'Mark'}!</Text>
+            <Text className="text-white/70 text-xs font-semibold uppercase tracking-wider">Halo</Text>
+            <Text className="text-white text-lg font-black mt-0.5">Hello, {profileName || 'Mark'}!</Text>
           </View>
         </View>
         <TouchableOpacity
           onPress={() => setShowLocationModal(true)}
-          className="w-10 h-10 rounded-xl bg-black/10 items-center justify-center"
+          className="w-10 h-10 rounded-xl bg-white/15 items-center justify-center"
         >
-          <SlidersHorizontal size={18} color="#121212" />
+          <SlidersHorizontal size={18} color="#FFFFFF" />
         </TouchableOpacity>
       </View>
 
 
       {/* Headline */}
-      <Text className="text-[#121212] text-2xl font-black mb-5 text-left">
+      <Text className="text-white text-2xl font-black mb-5 text-left">
         {headline}
       </Text>
 
@@ -93,11 +93,11 @@ export function MarketplaceFeedScreen() {
               onPress={() => setMarketFilter(cat)}
               className="mr-5 pb-1 relative"
             >
-              <Text className={`text-xs font-black uppercase tracking-wider ${active ? 'text-[#121212]' : 'text-[#121212]/60'}`}>
-                {cat}
+              <Text className={`text-xs font-black tracking-wider ${active ? 'text-white' : 'text-white/60'}`}>
+                {cat.toUpperCase() + ' '}
               </Text>
               {active && (
-                <View className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#121212]" />
+                <View className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
               )}
             </TouchableOpacity>
           );
@@ -108,8 +108,8 @@ export function MarketplaceFeedScreen() {
 
   if (segment === 'need') {
     return (
-      <View className="flex-1 w-full bg-brand-charcoal">
-        {renderYellowHeader('Discover marketplace')}
+      <View className="flex-1 w-full bg-[#7C3AED]">
+        {renderVioletHeader('Discover marketplace')}
 
         {/* Dark container scrolling below */}
         <ScrollView
@@ -151,10 +151,10 @@ export function MarketplaceFeedScreen() {
                         <View className="items-start">
                           <Text className="text-white font-black text-sm text-left">{item.title}</Text>
                           <Text className="text-zinc-400 text-xs mt-0.5">By {item.sellerName}</Text>
-                          <Text className="text-brand-gold font-extrabold text-xs mt-1.5">₹{item.price.toLocaleString()}</Text>
+                          <Text className="text-brand-violet font-extrabold text-xs mt-1.5">₹{item.price.toLocaleString()}</Text>
                         </View>
-                        <View className="bg-black px-4 py-1.5 rounded-full border border-brand-gold/30">
-                          <Text className="text-brand-gold text-[9px] font-black uppercase tracking-wider">Bestseller</Text>
+                        <View className="bg-black px-4 py-1.5 rounded-full border border-brand-violet/30">
+                          <Text className="text-brand-violet text-[9px] font-black uppercase tracking-wider">Bestseller</Text>
                         </View>
                       </View>
                       <View className="h-44 w-full bg-zinc-900/40 rounded-2xl relative overflow-hidden flex items-center justify-center">
@@ -181,7 +181,7 @@ export function MarketplaceFeedScreen() {
                         {item.title}
                       </Text>
                       <Text className="text-zinc-400 text-[9px] mt-0.5" numberOfLines={1}>By {item.sellerName}</Text>
-                      <Text className="text-brand-gold font-extrabold text-[11px] mt-1.5">
+                      <Text className="text-brand-violet font-extrabold text-[11px] mt-1.5">
                         ₹{item.price.toLocaleString()}
                       </Text>
                     </View>
@@ -209,8 +209,8 @@ export function MarketplaceFeedScreen() {
   ];
 
   return (
-    <View className="flex-1 bg-brand-charcoal">
-      {renderYellowHeader('Seller Dashboard')}
+    <View className="flex-1 bg-[#7C3AED]">
+      {renderVioletHeader('Seller Dashboard')}
       
       {/* Dark container scrolling below */}
       <ScrollView
@@ -223,7 +223,7 @@ export function MarketplaceFeedScreen() {
           <View className="flex-row justify-between mb-5">
             <View className="flex-1 bg-brand-card border border-brand-border p-4 rounded-3xl mr-3">
               <Text className="text-zinc-400 text-[9px] font-bold uppercase text-left">Potential Sales</Text>
-              <Text className="text-brand-gold text-xl font-black mt-1 text-left">₹14.2k</Text>
+              <Text className="text-brand-violet text-xl font-black mt-1 text-left">₹14.2k</Text>
             </View>
             <View className="flex-1 bg-brand-card border border-brand-border p-4 rounded-3xl">
               <Text className="text-zinc-400 text-[9px] font-bold uppercase text-left">Items Sold</Text>
@@ -249,14 +249,14 @@ export function MarketplaceFeedScreen() {
           </View>
 
           <View className="flex-row justify-between items-center mt-3 pt-3 border-t border-brand-border/40 w-full">
-            <Text className={`text-[10px] font-extrabold ${item.status === 'ACTIVE' ? 'text-brand-gold' : 'text-zinc-500'}`}>
+            <Text className={`text-[10px] font-extrabold ${item.status === 'ACTIVE' ? 'text-brand-violet' : 'text-zinc-500'}`}>
               {item.status}
             </Text>
             <View className="flex-row space-x-2.5">
               <TouchableOpacity className="bg-brand-charcoal border border-brand-border px-3 py-1.5 rounded-lg">
                 <Text className="text-zinc-400 text-[10px] font-bold">Edit</Text>
               </TouchableOpacity>
-              <TouchableOpacity className="bg-brand-gold px-3 py-1.5 rounded-lg">
+              <TouchableOpacity className="bg-brand-violet px-3 py-1.5 rounded-lg">
                 <Text className="text-black text-[10px] font-black">Sold</Text>
               </TouchableOpacity>
             </View>

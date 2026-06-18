@@ -12,7 +12,7 @@ export function Input({ icon, containerClassName = '', onFocus, onBlur, ...props
   return (
     <View
       className={`bg-brand-gray border rounded-xl px-4 py-3.5 flex-row items-center transition-all ${
-        focused ? 'border-brand-gold' : 'border-brand-border'
+        focused ? 'border-brand-violet' : 'border-brand-border'
       } ${containerClassName}`}
     >
       {icon && <View className="mr-3">{icon}</View>}

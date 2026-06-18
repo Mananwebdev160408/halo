@@ -77,21 +77,21 @@ export function ProductDetailScreen() {
           {/* Top Left Close (X) Action */}
           <SafeAreaView edges={['top']} className="absolute top-4 left-4 z-10">
             <TouchableOpacity onPress={goBack} className="p-2">
-              <X size={26} color="#eeb13d" />
+              <X size={26} color="#7C3AED" />
             </TouchableOpacity>
           </SafeAreaView>
 
           {/* Floating Vertical Actions on the Right */}
           <SafeAreaView edges={['top']} className="absolute top-4 right-4 z-10 flex-col space-y-4 items-center">
             <TouchableOpacity className="w-11 h-11 bg-black/60 rounded-full border border-zinc-800 items-center justify-center shadow-lg">
-              <Share2 size={18} color="#eeb13d" />
+              <Share2 size={18} color="#7C3AED" />
             </TouchableOpacity>
             <TouchableOpacity className="w-11 h-11 bg-black/60 rounded-full border border-zinc-800 items-center justify-center shadow-lg">
-              <Heart size={18} color="#eeb13d" />
+              <Heart size={18} color="#7C3AED" />
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => setScreen('chat-view')}
-              className="w-12 h-12 bg-[#eeb13d] rounded-full items-center justify-center shadow-lg"
+              className="w-12 h-12 bg-[#7C3AED] rounded-full items-center justify-center shadow-lg"
             >
               <ShoppingBag size={20} color="#000" />
             </TouchableOpacity>
@@ -103,7 +103,7 @@ export function ProductDetailScreen() {
               <View
                 key={i}
                 className={`w-2.5 h-2.5 rounded-full ${
-                  i === 0 ? 'bg-[#eeb13d]' : 'bg-black/60'
+                  i === 0 ? 'bg-[#7C3AED]' : 'bg-black/60'
                 }`}
               />
             ))}
@@ -117,8 +117,8 @@ export function ProductDetailScreen() {
             <Text className="text-2xl font-black text-white text-left flex-1 mr-4" numberOfLines={2}>
               {selectedProduct.title}
             </Text>
-            <View className="bg-black border border-[#eeb13d]/30 px-3.5 py-1.5 rounded-full">
-              <Text className="text-[10px] font-black text-[#eeb13d] uppercase tracking-wider">
+            <View className="bg-black border border-[#7C3AED]/30 px-3.5 py-1.5 rounded-full">
+              <Text className="text-[10px] font-black text-[#7C3AED] uppercase tracking-wider">
                 Bestseller
               </Text>
             </View>
@@ -131,7 +131,7 @@ export function ProductDetailScreen() {
 
           {/* Price Layout: Original with Strikethrough & Active Bold Price */}
           <View className="flex-row items-baseline mb-4">
-            <Text className="text-[#eeb13d] text-sm line-through mr-3 font-semibold">
+            <Text className="text-[#7C3AED] text-sm line-through mr-3 font-semibold">
               ₹{originalPrice.toLocaleString()}
             </Text>
             <Text className="text-2xl font-black text-[#E05A47]">
@@ -183,12 +183,12 @@ export function ProductDetailScreen() {
       <View className="absolute bottom-6 left-0 right-0 items-center justify-center z-20 pointer-events-none">
         <TouchableOpacity
           onPress={handleScrollIndicatorPress}
-          className="w-12 h-12 bg-black rounded-full items-center justify-center border border-[#eeb13d]/20 shadow-xl pointer-events-auto"
+          className="w-12 h-12 bg-black rounded-full items-center justify-center border border-[#7C3AED]/20 shadow-xl pointer-events-auto"
         >
           {isAtBottom ? (
-            <ArrowUp size={20} color="#eeb13d" />
+            <ArrowUp size={20} color="#7C3AED" />
           ) : (
-            <ArrowDown size={20} color="#eeb13d" />
+            <ArrowDown size={20} color="#7C3AED" />
           )}
         </TouchableOpacity>
       </View>

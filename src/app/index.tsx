@@ -78,14 +78,14 @@ function AppContent() {
     return <GigTrackerScreen />;
   }
 
-  const isYellowHeaderTab = ['home', 'rentals', 'gigs', 'swap'].includes(activeTab);
+  const isVioletHeaderTab = ['home', 'rentals', 'gigs', 'swap'].includes(activeTab);
 
   // Render main Dashboard
   return (
     <View className="flex-1 bg-brand-charcoal text-white">
-      <StatusBar style={isYellowHeaderTab ? 'dark' : 'light'} />
+      <StatusBar style="light" />
       {/* Shared Header bar */}
-      {!isYellowHeaderTab && <HeaderBar />}
+      {!isVioletHeaderTab && <HeaderBar />}
 
       {/* Dynamic Tab Body */}
       <View className="flex-1">
@@ -114,7 +114,7 @@ function AppContent() {
               setScreen('expert-dashboard');
             }
           }}
-          className="absolute bottom-20 right-5 w-12 h-12 bg-brand-gold rounded-full items-center justify-center shadow-lg border border-brand-gold/20 z-40"
+          className="absolute bottom-20 right-5 w-12 h-12 bg-brand-violet rounded-full items-center justify-center shadow-lg border border-brand-violet/20 z-40"
         >
           <Plus size={24} color="#000" />
         </TouchableOpacity>

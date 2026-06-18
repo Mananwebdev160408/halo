@@ -59,24 +59,24 @@ export function DirectoryScreen() {
 
   return (
     <View className="flex-1 bg-brand-charcoal">
-      {/* Top Yellow Panel */}
-      <View className="bg-[#eeb13d] px-5 pb-6" style={{ paddingTop: insets.top + 10 }}>
+      {/* Top Violet Panel */}
+      <View className="bg-[#7C3AED] px-5 pb-6" style={{ paddingTop: insets.top + 10 }}>
         {/* Top greeting + Location / Filter */}
         <View className="flex-row justify-between items-center mb-4">
           <View className="items-start">
-            <Text className="text-[#121212]/75 text-xs font-semibold uppercase tracking-wider">Campus Directory</Text>
-            <Text className="text-[#121212] text-lg font-black mt-0.5">Hello, {profileName || 'Mark'}!</Text>
+            <Text className="text-white/70 text-xs font-semibold uppercase tracking-wider">Campus Directory</Text>
+            <Text className="text-white text-lg font-black mt-0.5">Hello, {profileName || 'Mark'}!</Text>
           </View>
           <TouchableOpacity
             onPress={() => setShowLocationModal(true)}
-            className="w-10 h-10 rounded-xl bg-black/10 items-center justify-center"
+            className="w-10 h-10 rounded-xl bg-white/15 items-center justify-center"
           >
-            <SlidersHorizontal size={18} color="#121212" />
+            <SlidersHorizontal size={18} color="#FFFFFF" />
           </TouchableOpacity>
         </View>
 
         {/* Headline */}
-        <Text className="text-[#121212] text-2xl font-black mb-5 text-left">
+        <Text className="text-white text-2xl font-black mb-5 text-left">
           Discover our campus
         </Text>
 
@@ -95,11 +95,11 @@ export function DirectoryScreen() {
                 }}
                 className="mr-5 pb-1 relative"
               >
-                <Text className={`text-xs font-black uppercase tracking-wider ${active ? 'text-[#121212]' : 'text-[#121212]/60'}`}>
-                  {tab}
+                <Text className={`text-xs font-black tracking-wider ${active ? 'text-white' : 'text-white/60'}`}>
+                  {tab.toUpperCase() + ' '}
                 </Text>
                 {active && (
-                  <View className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#121212]" />
+                  <View className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
                 )}
               </TouchableOpacity>
             );
@@ -126,13 +126,13 @@ export function DirectoryScreen() {
               </Text>
               <TouchableOpacity
                 onPress={() => setShowPostNeedModal(true)}
-                className="bg-brand-gold py-2 px-4 rounded-xl self-start"
+                className="bg-brand-violet py-2 px-4 rounded-xl self-start"
               >
                 <Text className="text-black font-extrabold text-xs">Request Help</Text>
               </TouchableOpacity>
             </View>
-            <View className="absolute right-4 bottom-4 w-16 h-16 bg-brand-gold/10 border border-brand-gold/20 rounded-2xl items-center justify-center">
-              <TrendingUp size={32} color="#DF9B31" />
+            <View className="absolute right-4 bottom-4 w-16 h-16 bg-brand-violet/10 border border-brand-violet/20 rounded-2xl items-center justify-center">
+              <TrendingUp size={32} color="#7C3AED" />
             </View>
           </Card>
 
@@ -157,9 +157,9 @@ export function DirectoryScreen() {
               >
                 <View className="flex-row justify-between items-start">
                   <View className="w-10 h-10 rounded-xl bg-brand-charcoal border border-brand-border items-center justify-center">
-                    <card.icon size={20} color="#DF9B31" />
+                    <card.icon size={20} color="#7C3AED" />
                   </View>
-                  <Badge label={card.count} variant="gold" className="px-1.5 py-0.5" />
+                  <Badge label={card.count} variant="violet" className="px-1.5 py-0.5" />
                 </View>
 
                 <View className="mt-4 items-start">
@@ -170,10 +170,10 @@ export function DirectoryScreen() {
                 </View>
 
                 <View className="flex-row items-center mt-3 pt-3 border-t border-brand-border/40">
-                  <Text className="text-brand-gold text-[10px] font-black uppercase mr-1">
+                  <Text className="text-brand-violet text-[10px] font-black uppercase mr-1">
                     Explore
                   </Text>
-                  <ChevronRight size={10} color="#DF9B31" />
+                  <ChevronRight size={10} color="#7C3AED" />
                 </View>
               </TouchableOpacity>
             ))}
@@ -181,7 +181,7 @@ export function DirectoryScreen() {
 
           {/* Active helpers */}
           <View className="bg-brand-card border border-brand-border p-4 rounded-3xl mb-8 flex-row items-center">
-            <MapPin size={16} color="#DF9B31" />
+            <MapPin size={16} color="#7C3AED" />
             <Text className="text-white text-xs font-bold ml-2.5 flex-1 text-left">
               Live in {selectedHostel}
             </Text>
@@ -198,7 +198,7 @@ export function DirectoryScreen() {
                   className="w-6 h-6 rounded-full border border-brand-border object-cover"
                 />
               ))}
-              <View className="w-6 h-6 rounded-full bg-brand-gold border border-brand-border items-center justify-center ml-[-10px]">
+              <View className="w-6 h-6 rounded-full bg-brand-violet border border-brand-border items-center justify-center ml-[-10px]">
                 <Text className="text-black text-[8px] font-black">+37</Text>
               </View>
             </View>
@@ -210,15 +210,15 @@ export function DirectoryScreen() {
               onPress={() => setScreen('lost-found')}
               className="bg-brand-card border border-brand-border px-4 py-3 rounded-2xl flex-row items-center"
             >
-              <HelpCircle size={16} color="#DF9B31" />
-              <Text className="text-zinc-350 text-xs font-bold ml-2">Lost & Found Hub</Text>
+              <HelpCircle size={16} color="#7C3AED" />
+              <Text className="text-zinc-300 text-xs font-bold ml-2">Lost & Found Hub</Text>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => setScreen('chat-view')}
               className="bg-brand-card border border-brand-border px-4 py-3 rounded-2xl flex-row items-center"
             >
               <MessageSquare size={16} color="#E05A47" />
-              <Text className="text-zinc-350 text-xs font-bold ml-2">Ghost Chats</Text>
+              <Text className="text-zinc-300 text-xs font-bold ml-2">Ghost Chats</Text>
             </TouchableOpacity>
           </View>
         </View>

@@ -29,12 +29,12 @@ export function GigTrackerScreen() {
         <Card className="mb-6 p-5">
           <View className="flex-row justify-between items-center mb-3">
             <Text className="text-white text-base font-extrabold">Active Delivery</Text>
-            <Badge label="In Progress" variant="gold" />
+            <Badge label="In Progress" variant="violet" />
           </View>
 
-          <Text className="text-zinc-350 text-sm italic mb-4 text-left">"Blue folder from Library xerox shop"</Text>
+          <Text className="text-zinc-300 text-sm italic mb-4 text-left">"Blue folder from Library xerox shop"</Text>
 
-          <View className="border-l border-brand-gold/30 pl-3.5 space-y-2.5 mb-6 items-start">
+          <View className="border-l border-brand-violet/30 pl-3.5 space-y-2.5 mb-6 items-start">
             <View className="items-start">
               <Text className="text-zinc-500 text-[8px] uppercase font-bold">From</Text>
               <Text className="text-white text-xs mt-0.5">Central Library</Text>

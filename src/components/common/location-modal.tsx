@@ -83,10 +83,10 @@ export function LocationModal() {
                     key={opt.value}
                     onPress={() => setLocalSortBy(opt.value)}
                     className={`px-3 py-2 rounded-xl border ${
-                      active ? 'border-brand-gold bg-brand-gold/10' : 'border-brand-border bg-brand-charcoal'
+                      active ? 'border-brand-violet bg-brand-violet/10' : 'border-brand-border bg-brand-charcoal'
                     }`}
                   >
-                    <Text className={`text-xs font-bold ${active ? 'text-brand-gold' : 'text-zinc-300'}`}>
+                    <Text className={`text-xs font-bold ${active ? 'text-brand-violet' : 'text-zinc-300'}`}>
                       {opt.label}
                     </Text>
                   </TouchableOpacity>
@@ -144,13 +144,13 @@ export function LocationModal() {
                     key={h}
                     onPress={() => setLocalHostel(h)}
                     className={`w-full py-2.5 px-4 rounded-xl border flex-row justify-between items-center ${
-                      isSelected ? 'border-brand-gold bg-brand-gold/5' : 'border-brand-border bg-brand-charcoal'
+                      isSelected ? 'border-brand-violet bg-brand-violet/5' : 'border-brand-border bg-brand-charcoal'
                     }`}
                   >
-                    <Text className={`text-xs font-bold ${isSelected ? 'text-brand-gold' : 'text-zinc-300'}`}>
+                    <Text className={`text-xs font-bold ${isSelected ? 'text-brand-violet' : 'text-zinc-300'}`}>
                       {h}
                     </Text>
-                    {isSelected && <Check size={14} color="#DF9B31" />}
+                    {isSelected && <Check size={14} color="#7C3AED" />}
                   </TouchableOpacity>
                 );
               })}
@@ -168,7 +168,7 @@ export function LocationModal() {
           </TouchableOpacity>
           <TouchableOpacity
             onPress={handleApply}
-            className="flex-1 bg-[#eeb13d] py-3 rounded-xl items-center justify-center"
+            className="flex-1 bg-[#7C3AED] py-3 rounded-xl items-center justify-center"
           >
             <Text className="text-black font-black text-xs">Apply Filters</Text>
           </TouchableOpacity>

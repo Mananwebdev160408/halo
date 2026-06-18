@@ -46,8 +46,8 @@ export function PostItemScreen() {
             Upload Media
           </Text>
           <Card className="p-6 items-center mb-6">
-            <View className="w-12 h-12 rounded-full bg-brand-gold/10 items-center justify-center mb-3">
-              <Layers size={24} color="#DF9B31" />
+            <View className="w-12 h-12 rounded-full bg-brand-violet/10 items-center justify-center mb-3">
+              <Layers size={24} color="#7C3AED" />
             </View>
             <Text className="text-white text-xs font-bold">Add up to 4 high-quality photos</Text>
             <Text className="text-zinc-500 text-[10px] mt-1 mb-4">Take bright, clear photos from multiple angles.</Text>
@@ -55,7 +55,7 @@ export function PostItemScreen() {
               <TouchableOpacity className="bg-brand-charcoal border border-brand-border px-4 py-2 rounded-xl">
                 <Text className="text-zinc-400 text-xs font-bold">Camera</Text>
               </TouchableOpacity>
-              <TouchableOpacity className="bg-brand-gold px-4 py-2 rounded-xl">
+              <TouchableOpacity className="bg-brand-violet px-4 py-2 rounded-xl">
                 <Text className="text-black text-xs font-extrabold">Gallery</Text>
               </TouchableOpacity>
             </View>
@@ -98,10 +98,10 @@ export function PostItemScreen() {
                   key={cond}
                   onPress={() => setNewItemCondition(cond)}
                   className={`flex-1 py-2.5 rounded-xl border items-center justify-center ${
-                    active ? 'border-brand-gold bg-brand-gold/10' : 'border-brand-border bg-brand-card'
+                    active ? 'border-brand-violet bg-brand-violet/10' : 'border-brand-border bg-brand-card'
                   }`}
                 >
-                  <Text className={`text-xs font-bold ${active ? 'text-brand-gold' : 'text-zinc-400'}`}>
+                  <Text className={`text-xs font-bold ${active ? 'text-brand-violet' : 'text-zinc-400'}`}>
                     {cond}
                   </Text>
                 </TouchableOpacity>
@@ -119,10 +119,10 @@ export function PostItemScreen() {
                   key={cat}
                   onPress={() => setNewItemCategory(cat)}
                   className={`flex-1 py-2.5 rounded-xl border items-center justify-center ${
-                    active ? 'border-brand-gold bg-brand-gold/10' : 'border-brand-border bg-brand-card'
+                    active ? 'border-brand-violet bg-brand-violet/10' : 'border-brand-border bg-brand-card'
                   }`}
                 >
-                  <Text className={`text-xs font-bold ${active ? 'text-brand-gold' : 'text-zinc-400'}`}>
+                  <Text className={`text-xs font-bold ${active ? 'text-brand-violet' : 'text-zinc-400'}`}>
                     {cat}
                   </Text>
                 </TouchableOpacity>

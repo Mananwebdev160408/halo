@@ -50,7 +50,7 @@ export function ExpertDashboardScreen() {
 
         {/* Share New Skill Form Card */}
         {showForm ? (
-          <Card className="mb-6 p-5 relative border border-brand-gold/30">
+          <Card className="mb-6 p-5 relative border border-brand-violet/30">
             <TouchableOpacity
               onPress={() => setShowForm(false)}
               className="absolute top-4 right-4 w-7 h-7 bg-brand-charcoal border border-brand-border rounded-full items-center justify-center"
@@ -114,9 +114,9 @@ export function ExpertDashboardScreen() {
                 <View className="items-start">
                   <Text className="text-white font-extrabold text-sm">{skill.teaching}</Text>
                   <Text className="text-zinc-400 text-[10px] mt-0.5 font-bold uppercase">Wants in Swap:</Text>
-                  <Text className="text-brand-gold text-xs font-semibold mt-0.5">{skill.wants}</Text>
+                  <Text className="text-brand-violet text-xs font-semibold mt-0.5">{skill.wants}</Text>
                 </View>
-                <Badge label="+15 XP" variant="gold" />
+                <Badge label="+15 XP" variant="violet" />
               </View>
             </Card>
           ))

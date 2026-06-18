@@ -19,12 +19,12 @@ export function OtpVerifyScreen() {
 
       <View className="items-center mb-8">
         <View className="w-14 h-14 bg-brand-card border border-brand-border rounded-2xl items-center justify-center mb-4">
-          <Shield size={28} color="#DF9B31" />
+          <Shield size={28} color="#7C3AED" />
         </View>
         <Text className="text-2xl font-bold text-white text-center">Verify Account</Text>
         <Text className="text-zinc-400 text-xs mt-2 text-center max-w-xs leading-normal">
           We've sent a 4-digit code to your email:{'\n'}
-          <Text className="text-brand-gold font-medium">{email || 'student@university.edu'}</Text>
+          <Text className="text-brand-violet font-medium">{email || 'student@university.edu'}</Text>
         </Text>
       </View>
 
@@ -33,7 +33,7 @@ export function OtpVerifyScreen() {
           {['5', '2', '3', '4'].map((num, i) => (
             <View
               key={i}
-              className="w-12 h-12 border border-brand-gold bg-brand-charcoal rounded-xl items-center justify-center"
+              className="w-12 h-12 border border-brand-violet bg-brand-charcoal rounded-xl items-center justify-center"
             >
               <Text className="text-white text-lg font-bold">{num}</Text>
             </View>
@@ -52,7 +52,7 @@ export function OtpVerifyScreen() {
       </Card>
 
       <View className="mt-6 flex-row items-center space-x-1.5">
-        <Check size={14} color="#DF9B31" />
+        <Check size={14} color="#7C3AED" />
         <Text className="text-[10px] text-zinc-500 uppercase tracking-wider font-semibold">
           Secure Encrypted Verification
         </Text>
