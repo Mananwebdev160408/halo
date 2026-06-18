@@ -278,12 +278,15 @@
   ],
   "chats": {
     "aman": {
+      "id": "aman",
       "partnerName": "Aman R.",
       "partnerAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100",
       "timeLeft": "23:54:12",
       "itemName": "Noise NoiseTwo Headphone",
       "itemPrice": 1200,
       "itemType": "Marketplace",
+      "lastTime": "2:32 PM",
+      "unreadCount": 2,
       "messages": [
         {
           "sender": "partner",
@@ -309,6 +312,133 @@
           "sender": "partner",
           "text": "By the way, is the price firm at ₹1,200? Or can we do ₹1,000?",
           "time": "10:22 PM"
+        }
+      ]
+    },
+    "backpack": {
+      "id": "backpack",
+      "partnerName": "Rohan V.",
+      "partnerAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100",
+      "timeLeft": "22:10:45",
+      "itemName": "Moyar Grey Backpack",
+      "itemPrice": 649,
+      "itemType": "Marketplace",
+      "lastTime": "Yesterday",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "sender": "partner",
+          "text": "Is the Moyar Grey Backpack still available? Can we do ₹600?",
+          "time": "Yesterday, 3:12 PM"
+        },
+        {
+          "sender": "me",
+          "text": "Hi Rohan, the price is fixed at ₹649 since it's practically brand new.",
+          "time": "Yesterday, 3:15 PM"
+        },
+        {
+          "sender": "partner",
+          "text": "Ah, okay! Sounds good, I can transfer the money now.",
+          "time": "Yesterday, 3:20 PM"
+        }
+      ]
+    },
+    "hoodie": {
+      "id": "hoodie",
+      "partnerName": "Sneha K.",
+      "partnerAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100",
+      "timeLeft": "18:40:12",
+      "itemName": "Yellow Hoodie",
+      "itemPrice": 1000,
+      "itemType": "Marketplace",
+      "lastTime": "Yesterday",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "sender": "partner",
+          "text": "Hey Sneha here! Interested in the yellow hoodie.",
+          "time": "Yesterday, 1:05 PM"
+        },
+        {
+          "sender": "me",
+          "text": "Hey! It's negotiable, let me know your offer.",
+          "time": "Yesterday, 1:10 PM"
+        },
+        {
+          "sender": "partner",
+          "text": "Can we do ₹1,000 instead of ₹1,100?",
+          "time": "Yesterday, 1:12 PM"
+        },
+        {
+          "sender": "me",
+          "text": "Sure, let's meet at Krishna Bhawan.",
+          "time": "Yesterday, 1:15 PM"
+        }
+      ]
+    },
+    "bottle": {
+      "id": "bottle",
+      "partnerName": "Sanya K.",
+      "partnerAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100",
+      "timeLeft": "05:12:00",
+      "itemName": "Milton Water Bottle",
+      "itemPrice": 299,
+      "itemType": "Marketplace",
+      "lastTime": "Mon",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "sender": "partner",
+          "text": "Is the Milton bottle available?",
+          "time": "Mon, 5:40 PM"
+        },
+        {
+          "sender": "me",
+          "text": "Yes, it is available. Selling for ₹299 fixed.",
+          "time": "Mon, 5:45 PM"
+        },
+        {
+          "sender": "partner",
+          "text": "I will collect it tomorrow morning.",
+          "time": "Mon, 5:50 PM"
+        }
+      ]
+    },
+    "sneakers": {
+      "id": "sneakers",
+      "partnerName": "Karan J.",
+      "partnerAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100",
+      "timeLeft": "00:00:00",
+      "itemName": "Campus Sneakers",
+      "itemPrice": 1800,
+      "itemType": "Marketplace",
+      "lastTime": "Sun",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "sender": "partner",
+          "text": "Hey, size of the sneakers?",
+          "time": "Sun, 11:00 AM"
+        },
+        {
+          "sender": "me",
+          "text": "Size is UK 8, perfect fit.",
+          "time": "Sun, 11:05 AM"
+        },
+        {
+          "sender": "partner",
+          "text": "Can we meet today evening to try them?",
+          "time": "Sun, 11:10 AM"
+        },
+        {
+          "sender": "me",
+          "text": "Sure, meet me near the sports complex at 6 PM.",
+          "time": "Sun, 11:15 AM"
+        },
+        {
+          "sender": "partner",
+          "text": "Great, see you then.",
+          "time": "Sun, 11:20 AM"
         }
       ]
     }

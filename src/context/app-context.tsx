@@ -55,6 +55,8 @@ interface AppContextType {
   skillMatches: typeof mockDataRaw.skills.matches;
   lostFoundItems: typeof mockDataRaw.lostAndFound;
   activeChat: typeof mockDataRaw.chats.aman;
+  chats: typeof mockDataRaw.chats;
+  setActiveChat: (chat: any) => void;
 
   // Selected Detail Sub-States
   selectedProduct: any;
@@ -163,7 +165,13 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
   const [skillExperts, setSkillExperts] = useState(mockDataRaw.skills.experts);
   const [skillMatches, setSkillMatches] = useState(mockDataRaw.skills.matches);
   const [lostFoundItems, setLostFoundItems] = useState(mockDataRaw.lostAndFound);
-  const [activeChat, setActiveChat] = useState(mockDataRaw.chats.aman);
+  const [chats, setChats] = useState(mockDataRaw.chats);
+  const [activeChatId, setActiveChatId] = useState<string>('aman');
+
+  const activeChat = (chats as any)[activeChatId] || (chats as any)['aman'];
+  const setActiveChat = (chat: any) => {
+    setActiveChatId(chat.id || 'aman');
+  };
 
   // Selected sub-states
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
@@ -281,10 +289,17 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
       text: chatMessage,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
-    setActiveChat({
-      ...activeChat,
-      messages: [...activeChat.messages, newMsg],
-    });
+
+    const currentChat = (chats as any)[activeChatId] || (chats as any)['aman'];
+    const updatedChat = {
+      ...currentChat,
+      messages: [...currentChat.messages, newMsg],
+    };
+
+    setChats((prev) => ({
+      ...prev,
+      [activeChatId]: updatedChat,
+    }));
     setChatMessage('');
 
     setTimeout(() => {
@@ -293,10 +308,16 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
         text: "Sounds good to me, deal! Let's coordinate at the spot.",
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
-      setActiveChat((prev) => ({
-        ...prev,
-        messages: [...prev.messages, autoReply],
-      }));
+      setChats((prev) => {
+        const chatObj = (prev as any)[activeChatId] || (prev as any)['aman'];
+        return {
+          ...prev,
+          [activeChatId]: {
+            ...chatObj,
+            messages: [...chatObj.messages, autoReply],
+          },
+        };
+      });
     }, 1500);
   };
 
@@ -382,6 +403,8 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
         skillMatches,
         lostFoundItems,
         activeChat,
+        chats,
+        setActiveChat,
 
         selectedProduct,
         setSelectedProduct,
