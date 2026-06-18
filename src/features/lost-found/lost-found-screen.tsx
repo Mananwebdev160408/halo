@@ -26,9 +26,9 @@ export function LostFoundScreen() {
         <ScrollView className="flex-1 w-full" showsVerticalScrollIndicator={false}>
           {/* Info notification */}
           <Card className="flex-row items-start mb-6 p-4">
-            <Info size={18} color="#7C3AED" style={{ marginTop: 2 }} />
+            <Info size={18} color="#F2AA42" style={{ marginTop: 2 }} />
             <View className="ml-3 flex-1 items-start">
-              <Text className="text-brand-violet text-xs font-bold text-left">Proof of Ownership</Text>
+              <Text className="text-brand-amber text-xs font-bold text-left">Proof of Ownership</Text>
               <Text className="text-zinc-500 text-[10px] mt-0.5 leading-normal text-left">
                 To prevent unauthorized claims, you must describe a secret visual detail. The founder will review and approve.
               </Text>
@@ -39,7 +39,7 @@ export function LostFoundScreen() {
             <Card key={item.id} className="mb-4">
               <View className="flex-row justify-between items-center mb-2">
                 <Text className="text-white text-base font-bold text-left">{item.title}</Text>
-                <Badge label="Found" variant="violet" className="px-2 py-0.5" />
+                <Badge label="Found" variant="amber" className="px-2 py-0.5" />
               </View>
 
               <View className="flex-row items-center space-x-1.5 mb-4">
@@ -57,7 +57,7 @@ export function LostFoundScreen() {
                 }}
                 className="w-full bg-brand-charcoal border border-brand-border py-2.5 rounded-xl items-center justify-center"
               >
-                <Text className="text-brand-violet text-xs font-bold">That's Mine! (Claim)</Text>
+                <Text className="text-brand-amber text-xs font-bold">That's Mine! (Claim)</Text>
               </TouchableOpacity>
             </Card>
           ))}

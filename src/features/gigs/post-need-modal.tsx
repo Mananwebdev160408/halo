@@ -57,7 +57,7 @@ export function PostNeedModal() {
           value={newNeedFee}
           onChangeText={setNewNeedFee}
           keyboardType="numeric"
-          icon={<DollarSign size={14} color="#7C3AED" />}
+          icon={<DollarSign size={14} color="#F2AA42" />}
           containerClassName="mb-6"
         />
 

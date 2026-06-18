@@ -27,7 +27,7 @@ export function ProfileSetupScreen() {
   return (
     <KeyboardAvoidingView 
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      className="flex-1 bg-[#7C3AED]"
+      className="flex-1 bg-[#F2AA42]"
     >
       <ScrollView 
         className="flex-1 w-full" 
@@ -35,22 +35,22 @@ export function ProfileSetupScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ flexGrow: 1 }}
       >
-        {/* Top Half: Violet Accent Banner with Back Arrow */}
-        <View className="bg-[#7C3AED] items-center justify-center pt-24 pb-16 px-6 relative">
+        {/* Top Half: Amber Accent Banner with Back Arrow */}
+        <View className="bg-[#F2AA42] items-center justify-center pt-24 pb-16 px-6 relative">
           <TouchableOpacity
             onPress={goBack}
-            className="absolute top-16 left-6 w-10 h-10 bg-black/15 rounded-full items-center justify-center z-10"
+            className="absolute top-16 left-6 w-10 h-10 bg-black/10 rounded-full items-center justify-center z-10"
           >
-            <ArrowLeft size={18} color="#FFF" />
+            <ArrowLeft size={18} color="#000" />
           </TouchableOpacity>
 
           <View className="w-16 h-16 bg-white rounded-3xl items-center justify-center shadow-lg mb-5">
             <Zap size={32} color="#000" strokeWidth={2.5} />
           </View>
-          <Text className="text-3xl font-black text-white text-center leading-tight">
+          <Text className="text-3xl font-black text-black text-center leading-tight">
             Create Your Account
           </Text>
-          <Text className="text-white/75 text-xs font-semibold text-center mt-3 max-w-[280px] leading-relaxed">
+          <Text className="text-black/75 text-xs font-semibold text-center mt-3 max-w-[280px] leading-relaxed">
             Join the campus marketplace
           </Text>
         </View>
@@ -94,10 +94,10 @@ export function ProfileSetupScreen() {
                   key={h}
                   onPress={() => setSelectedHostel(h)}
                   className={`px-4 py-2 rounded-full border ${
-                    active ? 'border-[#7C3AED] bg-[#7C3AED]/10 border-2' : 'border-brand-border bg-[#1E1E1E]'
+                    active ? 'border-[#F2AA42] bg-[#F2AA42]/10 border-2' : 'border-brand-border bg-[#1E1E1E]'
                   }`}
                 >
-                  <Text className={`text-xs font-bold ${active ? 'text-[#7C3AED] font-black' : 'text-zinc-400'}`}>
+                  <Text className={`text-xs font-bold ${active ? 'text-[#F2AA42] font-black' : 'text-zinc-400'}`}>
                     {h}
                   </Text>
                 </TouchableOpacity>
@@ -117,10 +117,10 @@ export function ProfileSetupScreen() {
                   key={y}
                   onPress={() => setSelectedYear(y)}
                   className={`px-4 py-2 rounded-full border ${
-                    active ? 'border-[#7C3AED] bg-[#7C3AED]/10 border-2' : 'border-brand-border bg-[#1E1E1E]'
+                    active ? 'border-[#F2AA42] bg-[#F2AA42]/10 border-2' : 'border-brand-border bg-[#1E1E1E]'
                   }`}
                 >
-                  <Text className={`text-xs font-bold ${active ? 'text-[#7C3AED] font-black' : 'text-zinc-400'}`}>
+                  <Text className={`text-xs font-bold ${active ? 'text-[#F2AA42] font-black' : 'text-zinc-400'}`}>
                     {y}
                   </Text>
                 </TouchableOpacity>
@@ -130,8 +130,8 @@ export function ProfileSetupScreen() {
 
           {/* Verified Email Card */}
           <View className="flex-row items-center mb-8 p-4 bg-[#1E1E1E] border border-brand-border rounded-2xl">
-            <View className="w-9 h-9 rounded-full bg-[#7C3AED]/10 border border-[#7C3AED]/30 items-center justify-center">
-              <Check size={18} color="#7C3AED" />
+            <View className="w-9 h-9 rounded-full bg-[#F2AA42]/10 border border-[#F2AA42]/30 items-center justify-center">
+              <Check size={18} color="#F2AA42" />
             </View>
             <View className="ml-3 flex-1 items-start">
               <Text className="text-white text-xs font-bold">Verified Campus Email</Text>
@@ -144,7 +144,7 @@ export function ProfileSetupScreen() {
             label="Create Account"
             onPress={handleCreateProfile}
             icon={<ArrowRight size={16} color="#000" />}
-            className="w-full bg-[#7C3AED] border-[#7C3AED] mb-8"
+            className="w-full bg-[#F2AA42] border-[#F2AA42] mb-8"
             textClassName="text-black font-extrabold"
           />
 
@@ -152,8 +152,8 @@ export function ProfileSetupScreen() {
           <View className="mt-auto items-center">
             <Text className="text-[10px] text-zinc-500 text-center leading-normal">
               By creating an account, you agree to our{"\n"}
-              <Text className="text-[#7C3AED] font-bold">Terms of Service</Text> and{" "}
-              <Text className="text-[#7C3AED] font-bold">Privacy Policy</Text>
+              <Text className="text-[#F2AA42] font-bold">Terms of Service</Text> and{" "}
+              <Text className="text-[#F2AA42] font-bold">Privacy Policy</Text>
             </Text>
           </View>
         </View>

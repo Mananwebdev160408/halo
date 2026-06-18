@@ -44,31 +44,31 @@ export function OtpVerifyScreen() {
   return (
     <KeyboardAvoidingView 
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      className="flex-1 bg-[#7C3AED]"
+      className="flex-1 bg-[#F2AA42]"
     >
       <ScrollView 
         contentContainerStyle={{ flexGrow: 1 }} 
         bounces={false}
         showsVerticalScrollIndicator={false}
       >
-        {/* Top Half: Violet Accent Banner with Back Arrow */}
-        <View className="bg-[#7C3AED] items-center justify-center pt-24 pb-16 px-6 relative">
+        {/* Top Half: Amber Accent Banner with Back Arrow */}
+        <View className="bg-[#F2AA42] items-center justify-center pt-24 pb-16 px-6 relative">
           <TouchableOpacity
             onPress={goBack}
-            className="absolute top-16 left-6 w-10 h-10 bg-black/15 rounded-full items-center justify-center z-10"
+            className="absolute top-16 left-6 w-10 h-10 bg-black/10 rounded-full items-center justify-center z-10"
           >
-            <ArrowLeft size={18} color="#FFF" />
+            <ArrowLeft size={18} color="#000" />
           </TouchableOpacity>
 
           <View className="w-16 h-16 bg-white rounded-3xl items-center justify-center shadow-lg mb-5">
             <Zap size={32} color="#000" strokeWidth={2.5} />
           </View>
-          <Text className="text-3xl font-black text-white text-center leading-tight">
+          <Text className="text-3xl font-black text-black text-center leading-tight">
             Verify Your Email
           </Text>
-          <Text className="text-white/75 text-xs font-semibold text-center mt-3 max-w-[280px] leading-relaxed">
+          <Text className="text-black/75 text-xs font-semibold text-center mt-3 max-w-[280px] leading-relaxed">
             We've sent a 4-digit code to{"\n"}
-            <Text className="text-white font-extrabold">{email || 'student@university.edu'}</Text>
+            <Text className="text-black font-extrabold">{email || 'student@university.edu'}</Text>
           </Text>
         </View>
 
@@ -107,11 +107,11 @@ export function OtpVerifyScreen() {
                 <View
                   key={index}
                   className={`w-14 h-14 border rounded-xl items-center justify-center bg-[#1E1E1E] transition-all ${
-                    isFocused ? 'border-[#7C3AED] border-2 shadow-sm' : 'border-brand-border'
+                    isFocused ? 'border-[#F2AA42] border-2 shadow-sm' : 'border-brand-border'
                   }`}
                 >
                   {isFocused ? (
-                    <Text className="text-[#7C3AED] text-xl font-black">|</Text>
+                    <Text className="text-[#F2AA42] text-xl font-black">|</Text>
                   ) : (
                     <Text className="text-white text-lg font-bold">{char}</Text>
                   )}
@@ -131,8 +131,8 @@ export function OtpVerifyScreen() {
               </View>
             ) : (
               <TouchableOpacity onPress={handleResend} className="flex-row items-center space-x-1.5">
-                <RotateCcw size={12} color="#7C3AED" />
-                <Text className="text-[#7C3AED] text-xs font-black">
+                <RotateCcw size={12} color="#F2AA42" />
+                <Text className="text-[#F2AA42] text-xs font-black">
                   Resend Code Now
                 </Text>
               </TouchableOpacity>
@@ -144,7 +144,7 @@ export function OtpVerifyScreen() {
             label="Verify & Continue"
             onPress={handleVerifyOtp}
             icon={<ArrowRight size={16} color="#000" />}
-            className="w-full bg-[#7C3AED] border-[#7C3AED] mb-8"
+            className="w-full bg-[#F2AA42] border-[#F2AA42] mb-8"
             textClassName="text-black font-extrabold"
             disabled={code.length !== 4}
           />

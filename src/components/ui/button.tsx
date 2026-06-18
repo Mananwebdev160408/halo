@@ -24,7 +24,7 @@ export function Button({
 
   switch (variant) {
     case 'primary':
-      btnStyle += 'bg-brand-violet border border-brand-violet ';
+      btnStyle += 'bg-brand-amber border border-brand-amber ';
       textStyle += 'text-black ';
       break;
     case 'secondary':

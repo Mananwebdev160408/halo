@@ -22,6 +22,12 @@ export function RentalsFeedScreen() {
   const insets = useSafeAreaInsets();
   const categories = ['ALL', 'ACADEMIC', 'UTILITY', 'ELECTRONICS'];
 
+  const formatCategoryName = (name: string) => {
+    const lower = name.toLowerCase();
+    if (lower === 'all') return 'All';
+    return lower.charAt(0).toUpperCase() + lower.slice(1);
+  };
+
   // Filter rentals
   const filteredRentals = rentalItems
     .filter((item) => rentalFilter === 'ALL' || item.category.toUpperCase() === rentalFilter)
@@ -31,24 +37,23 @@ export function RentalsFeedScreen() {
     });
 
   // Common Header Panel
-  const renderVioletHeader = (headline: string) => (
-    <View className="bg-[#7C3AED] px-5 pb-6" style={{ paddingTop: insets.top + 10 }}>
+  const renderAmberHeader = (headline: string) => (
+    <View className="bg-[#F2AA42] px-5 pb-8" style={{ paddingTop: insets.top + 10 }}>
       {/* Top greeting + Location / Filter */}
-      <View className="flex-row justify-between items-center mb-4">
-        <View className="items-start">
-          <Text className="text-white/70 text-xs font-semibold uppercase tracking-wider">Halo Rentals</Text>
-          <Text className="text-white text-lg font-black mt-0.5">Hello, {profileName || 'Mark'}!</Text>
-        </View>
+      <View className="flex-row justify-between items-center">
+        <Text className="text-neutral-800 text-base font-medium">
+          Hello, {profileName || 'Mark'}!
+        </Text>
         <TouchableOpacity
           onPress={() => setShowLocationModal(true)}
-          className="w-10 h-10 rounded-xl bg-white/15 items-center justify-center"
+          className="p-1"
         >
-          <SlidersHorizontal size={18} color="#FFFFFF" />
+          <SlidersHorizontal size={20} color="#1C1C1E" />
         </TouchableOpacity>
       </View>
 
       {/* Headline */}
-      <Text className="text-white text-2xl font-black mb-5 text-left">
+      <Text className="text-neutral-900 text-3xl font-extrabold tracking-tight mt-1 mb-5 text-left">
         {headline}
       </Text>
 
@@ -60,13 +65,13 @@ export function RentalsFeedScreen() {
             <TouchableOpacity
               key={cat}
               onPress={() => setRentalFilter(cat)}
-              className="mr-5 pb-1 relative"
+              className="mr-5 pb-2 relative"
             >
-              <Text className={`text-xs font-black tracking-wider ${active ? 'text-white' : 'text-white/60'}`}>
-                {cat.toUpperCase() + ' '}
+              <Text className={`text-sm tracking-wide ${active ? 'text-neutral-900 font-bold' : 'text-neutral-800/60 font-medium'}`}>
+                {formatCategoryName(cat)}
               </Text>
               {active && (
-                <View className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
+                <View className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-neutral-900" />
               )}
             </TouchableOpacity>
           );
@@ -77,8 +82,8 @@ export function RentalsFeedScreen() {
 
   if (segment === 'need') {
     return (
-      <View className="flex-1 bg-[#7C3AED]">
-        {renderVioletHeader('Discover our gear')}
+      <View className="flex-1 bg-[#F2AA42]">
+        {renderAmberHeader('Discover our gear')}
 
         {/* Dark container scrolling below */}
         <ScrollView
@@ -101,7 +106,7 @@ export function RentalsFeedScreen() {
           <View className="px-5">
             {/* Security Warning */}
             <Card className="flex-row items-center mb-6 p-4">
-              <Info size={16} color="#7C3AED" />
+              <Info size={16} color="#F2AA42" />
               <Text className="text-zinc-400 text-[10px] ml-3 flex-1 text-left leading-normal">
                 A small security deposit is held for high-value items like calculators and induction plates.
               </Text>
@@ -129,14 +134,14 @@ export function RentalsFeedScreen() {
                       <View className="flex-row justify-between items-start mb-3">
                         <View className="items-start">
                           <Text className="text-white font-black text-sm text-left">{item.title}</Text>
-                          <Text className="text-brand-violet font-extrabold text-xs mt-1">₹{item.pricePerDay}/Day</Text>
+                          <Text className="text-brand-amber font-extrabold text-xs mt-1">₹{item.pricePerDay}/Day</Text>
                           <View className="flex-row items-center space-x-1 mt-1">
                             <MapPin size={9} color="#71717A" />
                             <Text className="text-zinc-400 text-[9px]">{item.hostel}</Text>
                           </View>
                         </View>
-                        <View className="bg-black px-4 py-1.5 rounded-full border border-brand-violet/30">
-                          <Text className="text-brand-violet text-[9px] font-black uppercase tracking-wider">{item.status}</Text>
+                        <View className="bg-black px-4 py-1.5 rounded-full border border-brand-amber/30">
+                          <Text className="text-brand-amber text-[9px] font-black uppercase tracking-wider">{item.status}</Text>
                         </View>
                       </View>
                       <View className="h-44 w-full bg-zinc-900/40 rounded-2xl relative overflow-hidden flex items-center justify-center">
@@ -159,7 +164,7 @@ export function RentalsFeedScreen() {
                       <Text className="text-white font-black text-xs text-left" numberOfLines={1}>
                         {item.title}
                       </Text>
-                      <Text className="text-brand-violet font-extrabold text-[11px] mt-1">
+                      <Text className="text-brand-amber font-extrabold text-[11px] mt-1">
                         ₹{item.pricePerDay}/Day
                       </Text>
                       <View className="flex-row items-center mt-1 w-full">
@@ -182,8 +187,8 @@ export function RentalsFeedScreen() {
 
   // Provider View (Renting out listings)
   return (
-    <View className="flex-1 bg-[#7C3AED]">
-      {renderVioletHeader('My Rental Listings')}
+    <View className="flex-1 bg-[#F2AA42]">
+      {renderAmberHeader('My Rental Listings')}
 
       {/* Dark container scrolling below */}
       <ScrollView
@@ -195,17 +200,17 @@ export function RentalsFeedScreen() {
           {/* Stats grid */}
           <View className="flex-row flex-wrap justify-between gap-y-4 mb-6">
             <View className="w-[48%] bg-[#1c1c1e] border border-brand-border/30 p-4 rounded-3xl">
-              <TrendingUp size={16} color="#7C3AED" />
+              <TrendingUp size={16} color="#F2AA42" />
               <Text className="text-zinc-500 text-[10px] font-bold uppercase mt-2 text-left">Active Revenue</Text>
               <Text className="text-white text-xl font-black mt-1 text-left">₹1,240</Text>
             </View>
             <View className="w-[48%] bg-[#1c1c1e] border border-brand-border/30 p-4 rounded-3xl">
-              <Layers size={16} color="#7C3AED" />
+              <Layers size={16} color="#F2AA42" />
               <Text className="text-zinc-500 text-[10px] font-bold uppercase mt-2 text-left">Total Assets</Text>
               <Text className="text-white text-xl font-black mt-1 text-left">12</Text>
             </View>
             <View className="w-[48%] bg-[#1c1c1e] border border-brand-border/30 p-4 rounded-3xl">
-              <Briefcase size={16} color="#7C3AED" />
+              <Briefcase size={16} color="#F2AA42" />
               <Text className="text-zinc-500 text-[10px] font-bold uppercase mt-2 text-left">Fastest Mover</Text>
               <Text className="text-white text-base font-black mt-1 text-left">Cycles</Text>
             </View>
@@ -230,7 +235,7 @@ export function RentalsFeedScreen() {
             >
               <View className="flex-row items-center">
                 <View className="w-10 h-10 rounded-full bg-brand-charcoal border border-brand-border items-center justify-center">
-                  <User size={16} color="#7C3AED" />
+                  <User size={16} color="#F2AA42" />
                 </View>
                 <View className="ml-3 items-start">
                   <Text className="text-white font-bold text-sm">{item.title}</Text>

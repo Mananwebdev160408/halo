@@ -20,25 +20,30 @@ export function SkillSwapScreen() {
   const insets = useSafeAreaInsets();
   const categories = ['ALL SWAPS', 'TEACHING', 'LEARNING', 'ONLINE'];
 
+  const formatCategoryName = (name: string) => {
+    const lower = name.toLowerCase();
+    if (lower === 'all swaps') return 'All swaps';
+    return lower.charAt(0).toUpperCase() + lower.slice(1);
+  };
+
   // Common Header Panel
-  const renderVioletHeader = (headline: string) => (
-    <View className="bg-[#7C3AED] px-5 pb-6" style={{ paddingTop: insets.top + 10 }}>
+  const renderAmberHeader = (headline: string) => (
+    <View className="bg-[#F2AA42] px-5 pb-8" style={{ paddingTop: insets.top + 10 }}>
       {/* Top greeting + Location / Filter */}
-      <View className="flex-row justify-between items-center mb-4">
-        <View className="items-start">
-          <Text className="text-white/70 text-xs font-semibold uppercase tracking-wider">Halo Swap</Text>
-          <Text className="text-white text-lg font-black mt-0.5">Hello, {profileName || 'Mark'}!</Text>
-        </View>
+      <View className="flex-row justify-between items-center">
+        <Text className="text-neutral-800 text-base font-medium">
+          Hello, {profileName || 'Mark'}!
+        </Text>
         <TouchableOpacity
           onPress={() => setShowLocationModal(true)}
-          className="w-10 h-10 rounded-xl bg-white/15 items-center justify-center"
+          className="p-1"
         >
-          <SlidersHorizontal size={18} color="#FFFFFF" />
+          <SlidersHorizontal size={20} color="#1C1C1E" />
         </TouchableOpacity>
       </View>
 
       {/* Headline */}
-      <Text className="text-white text-2xl font-black mb-5 text-left">
+      <Text className="text-neutral-900 text-3xl font-extrabold tracking-tight mt-1 mb-5 text-left">
         {headline}
       </Text>
 
@@ -49,13 +54,13 @@ export function SkillSwapScreen() {
           return (
             <TouchableOpacity
               key={cat}
-              className="mr-5 pb-1 relative"
+              className="mr-5 pb-2 relative"
             >
-              <Text className={`text-xs font-black tracking-wider ${active ? 'text-white' : 'text-white/60'}`}>
-                {cat.toUpperCase() + ' '}
+              <Text className={`text-sm tracking-wide ${active ? 'text-neutral-900 font-bold' : 'text-neutral-800/60 font-medium'}`}>
+                {formatCategoryName(cat)}
               </Text>
               {active && (
-                <View className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
+                <View className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-neutral-900" />
               )}
             </TouchableOpacity>
           );
@@ -66,8 +71,8 @@ export function SkillSwapScreen() {
 
   if (segment === 'need') {
     return (
-      <View className="flex-1 bg-[#7C3AED]">
-        {renderVioletHeader('Discover skill swaps')}
+      <View className="flex-1 bg-[#F2AA42]">
+        {renderAmberHeader('Discover skill swaps')}
 
         {/* Dark container scrolling below */}
         <ScrollView
@@ -120,7 +125,7 @@ export function SkillSwapScreen() {
               <Text className="text-white font-extrabold text-xs uppercase tracking-wider">
                 Available Experts
               </Text>
-              <Badge label="12 ONLINE" variant="violet" />
+              <Badge label="12 ONLINE" variant="amber" />
             </View>
 
             {skillExperts.map((exp) => (
@@ -133,7 +138,7 @@ export function SkillSwapScreen() {
                       <Text className="text-zinc-400 text-[9px]">{exp.year}</Text>
                     </View>
                   </View>
-                  <Badge label="Expert" variant="violet" className="px-2 py-0.5" />
+                  <Badge label="Expert" variant="amber" className="px-2 py-0.5" />
                 </View>
 
                 <View className="space-y-1.5 mb-4 items-start">
@@ -170,8 +175,8 @@ export function SkillSwapScreen() {
 
   // Provider View (Expert Dash Mode)
   return (
-    <View className="flex-1 bg-[#7C3AED]">
-      {renderVioletHeader('My Swap Matches')}
+    <View className="flex-1 bg-[#F2AA42]">
+      {renderAmberHeader('My Swap Matches')}
 
       {/* Dark container scrolling below */}
       <ScrollView
@@ -187,7 +192,7 @@ export function SkillSwapScreen() {
             </Text>
             <TouchableOpacity
               onPress={() => setScreen('expert-dashboard')}
-              className="bg-brand-violet px-4 py-2.5 rounded-xl self-start flex-row items-center"
+              className="bg-brand-amber px-4 py-2.5 rounded-xl self-start flex-row items-center"
             >
               <Text className="text-black font-extrabold text-xs">List My Skill</Text>
             </TouchableOpacity>
@@ -202,7 +207,7 @@ export function SkillSwapScreen() {
                 key={index}
                 className="bg-[#1c1c1e] border border-brand-border/30 px-4 py-3 rounded-2xl flex-row items-center"
               >
-                <Check size={14} color="#7C3AED" />
+                <Check size={14} color="#F2AA42" />
                 <Text className="text-white text-xs font-bold ml-2">{skill}</Text>
               </View>
             ))}
@@ -230,14 +235,14 @@ export function SkillSwapScreen() {
 
               <Text className="text-white text-sm font-extrabold mb-1 text-left">
                 Help needed:{' '}
-                <Text className="text-brand-violet font-bold">{item.need}</Text>
+                <Text className="text-brand-amber font-bold">{item.need}</Text>
               </Text>
 
               <View className="bg-brand-charcoal border border-brand-border px-3.5 py-2.5 rounded-xl mb-4 mt-2.5 items-start">
                 <Text className="text-zinc-400 text-[8px] uppercase font-extrabold tracking-wider text-left">
                   Willing to Trade:
                 </Text>
-                <Text className="text-brand-violet text-xs font-bold mt-1 uppercase text-left">
+                <Text className="text-brand-amber text-xs font-bold mt-1 uppercase text-left">
                   {item.trade}
                 </Text>
               </View>

@@ -52,17 +52,17 @@ export function EditProfileScreen() {
   const years = ['1st Year', '2nd Year', '3rd Year', '4th Year', 'Post-Grad'];
 
   return (
-    <View className="flex-1 bg-brand-violet">
+    <View className="flex-1 bg-brand-amber">
       {/* Header */}
       <View
-        className="flex-row items-center px-5 pb-10 bg-brand-violet"
+        className="flex-row items-center px-5 pb-10 bg-brand-amber"
         style={{ paddingTop: insets.top + 10 }}
       >
         <TouchableOpacity
           onPress={goBack}
           className="w-10 h-10 rounded-full bg-brand-charcoal/90 items-center justify-center mr-4 border border-brand-border/20"
         >
-          <ArrowLeft size={18} color="#7C3AED" strokeWidth={2.5} />
+          <ArrowLeft size={18} color="#F2AA42" strokeWidth={2.5} />
         </TouchableOpacity>
         <Text className="text-brand-charcoal font-black text-xl tracking-tight">
           Edit Profile
@@ -77,12 +77,12 @@ export function EditProfileScreen() {
       >
         {/* Avatar Area */}
         <View className="items-center mb-8">
-          <View className="relative w-24 h-24 rounded-full border-2 border-brand-violet border-dashed items-center justify-center p-1">
+          <View className="relative w-24 h-24 rounded-full border-2 border-brand-amber border-dashed items-center justify-center p-1">
             <Image
               source={{ uri: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150' }}
               className="w-[84px] h-[84px] rounded-full object-cover"
             />
-            <TouchableOpacity className="absolute bottom-0 right-0 bg-brand-violet rounded-full w-7 h-7 items-center justify-center border-2 border-brand-charcoal">
+            <TouchableOpacity className="absolute bottom-0 right-0 bg-brand-amber rounded-full w-7 h-7 items-center justify-center border-2 border-brand-charcoal">
               <Camera size={14} color="#000" strokeWidth={2.5} />
             </TouchableOpacity>
           </View>
@@ -105,7 +105,7 @@ export function EditProfileScreen() {
               value={localName}
               onChangeText={setLocalName}
               placeholder="Full Name"
-              icon={<User size={18} color="#7C3AED" />}
+              icon={<User size={18} color="#F2AA42" />}
               containerClassName="bg-[#1E1E1E] border-brand-border"
             />
           </View>
@@ -120,7 +120,7 @@ export function EditProfileScreen() {
               onChangeText={setLocalEmail}
               placeholder="arjun.mehta@university.edu"
               keyboardType="email-address"
-              icon={<Mail size={18} color="#7C3AED" />}
+              icon={<Mail size={18} color="#F2AA42" />}
               containerClassName="bg-[#1E1E1E] border-brand-border"
             />
           </View>
@@ -135,7 +135,7 @@ export function EditProfileScreen() {
               onChangeText={setLocalPhone}
               placeholder="+91 98765 43210"
               keyboardType="phone-pad"
-              icon={<Phone size={18} color="#7C3AED" />}
+              icon={<Phone size={18} color="#F2AA42" />}
               containerClassName="bg-[#1E1E1E] border-brand-border"
             />
           </View>
@@ -150,7 +150,7 @@ export function EditProfileScreen() {
               className="bg-brand-gray border border-brand-border rounded-xl px-4 py-3.5 flex-row items-center justify-between bg-[#1E1E1E]"
             >
               <View className="flex-row items-center">
-                <MapPin size={18} color="#7C3AED" className="mr-3" />
+                <MapPin size={18} color="#F2AA42" className="mr-3" />
                 <Text className="text-white text-sm font-medium">{localHostel}</Text>
               </View>
               <ChevronDown size={18} color="#71717A" />
@@ -166,13 +166,13 @@ export function EditProfileScreen() {
                       setShowHostelList(false);
                     }}
                     className={`p-3 rounded-lg flex-row justify-between items-center ${
-                      localHostel === h ? 'bg-brand-violet/10' : ''
+                      localHostel === h ? 'bg-brand-amber/10' : ''
                     }`}
                   >
-                    <Text className={`text-xs font-bold text-left ${localHostel === h ? 'text-brand-violet' : 'text-white'}`}>
+                    <Text className={`text-xs font-bold text-left ${localHostel === h ? 'text-brand-amber' : 'text-white'}`}>
                       {h}
                     </Text>
-                    {localHostel === h && <Check size={14} color="#7C3AED" />}
+                    {localHostel === h && <Check size={14} color="#F2AA42" />}
                   </TouchableOpacity>
                 ))}
               </View>
@@ -188,7 +188,7 @@ export function EditProfileScreen() {
               value={localRoom}
               onChangeText={setLocalRoom}
               placeholder="Room Number"
-              icon={<Key size={18} color="#7C3AED" />}
+              icon={<Key size={18} color="#F2AA42" />}
               containerClassName="bg-[#1E1E1E] border-brand-border"
             />
           </View>
@@ -202,7 +202,7 @@ export function EditProfileScreen() {
               value={localCourse}
               onChangeText={setLocalCourse}
               placeholder="Course"
-              icon={<BookOpen size={18} color="#7C3AED" />}
+              icon={<BookOpen size={18} color="#F2AA42" />}
               containerClassName="bg-[#1E1E1E] border-brand-border"
             />
           </View>
@@ -217,7 +217,7 @@ export function EditProfileScreen() {
               className="bg-brand-gray border border-brand-border rounded-xl px-4 py-3.5 flex-row items-center justify-between bg-[#1E1E1E]"
             >
               <View className="flex-row items-center">
-                <Calendar size={18} color="#7C3AED" className="mr-3" />
+                <Calendar size={18} color="#F2AA42" className="mr-3" />
                 <Text className="text-white text-sm font-medium">{localYear}</Text>
               </View>
               <ChevronDown size={18} color="#71717A" />
@@ -233,13 +233,13 @@ export function EditProfileScreen() {
                       setShowYearList(false);
                     }}
                     className={`p-3 rounded-lg flex-row justify-between items-center ${
-                      localYear === y ? 'bg-brand-violet/10' : ''
+                      localYear === y ? 'bg-brand-amber/10' : ''
                     }`}
                   >
-                    <Text className={`text-xs font-bold text-left ${localYear === y ? 'text-brand-violet' : 'text-white'}`}>
+                    <Text className={`text-xs font-bold text-left ${localYear === y ? 'text-brand-amber' : 'text-white'}`}>
                       {y}
                     </Text>
-                    {localYear === y && <Check size={14} color="#7C3AED" />}
+                    {localYear === y && <Check size={14} color="#F2AA42" />}
                   </TouchableOpacity>
                 ))}
               </View>
@@ -252,26 +252,26 @@ export function EditProfileScreen() {
           Verification Status
         </Text>
         <View className="bg-[#1E1E1E] border border-brand-border rounded-2xl p-4 mb-8 flex-row items-center">
-          <View className="w-10 h-10 rounded-full bg-brand-violet/10 border border-brand-violet/20 items-center justify-center mr-4">
-            <ShieldCheck size={20} color="#7C3AED" />
+          <View className="w-10 h-10 rounded-full bg-brand-amber/10 border border-brand-amber/20 items-center justify-center mr-4">
+            <ShieldCheck size={20} color="#F2AA42" />
           </View>
           <View className="flex-1 items-start">
-            <Text className="text-brand-violet text-sm font-black uppercase tracking-wider">
+            <Text className="text-brand-amber text-sm font-black uppercase tracking-wider">
               Pro Verified
             </Text>
             <Text className="text-zinc-400 text-[10px] mt-1 text-left leading-normal">
               Your identity has been verified successfully.
             </Text>
           </View>
-          <View className="w-5 h-5 rounded-full bg-brand-violet/10 border border-brand-violet/20 items-center justify-center">
-            <Check size={12} color="#7C3AED" strokeWidth={3} />
+          <View className="w-5 h-5 rounded-full bg-brand-amber/10 border border-brand-amber/20 items-center justify-center">
+            <Check size={12} color="#F2AA42" strokeWidth={3} />
           </View>
         </View>
 
         {/* Save Changes Button */}
         <TouchableOpacity
           onPress={handleSave}
-          className="w-full bg-brand-violet py-4 rounded-2xl items-center justify-center mb-8 border border-brand-violet/20"
+          className="w-full bg-brand-amber py-4 rounded-2xl items-center justify-center mb-8 border border-brand-amber/20"
         >
           <Text className="text-black font-black text-xs uppercase tracking-wider">
             Save Changes

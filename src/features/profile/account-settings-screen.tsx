@@ -127,17 +127,17 @@ export function AccountSettingsScreen() {
   };
 
   return (
-    <View className="flex-1 bg-brand-violet">
+    <View className="flex-1 bg-brand-amber">
       {/* Header */}
       <View
-        className="flex-row items-center px-5 pb-10 bg-brand-violet"
+        className="flex-row items-center px-5 pb-10 bg-brand-amber"
         style={{ paddingTop: insets.top + 10 }}
       >
         <TouchableOpacity
           onPress={goBack}
           className="w-10 h-10 rounded-full bg-brand-charcoal/90 items-center justify-center mr-4 border border-brand-border/20"
         >
-          <ArrowLeft size={18} color="#7C3AED" strokeWidth={2.5} />
+          <ArrowLeft size={18} color="#F2AA42" strokeWidth={2.5} />
         </TouchableOpacity>
         <Text className="text-brand-charcoal font-black text-xl tracking-tight">
           Account Settings
@@ -165,8 +165,8 @@ export function AccountSettingsScreen() {
                   className="bg-[#1E1E1E] border border-brand-border rounded-2xl p-4 flex-row items-center justify-between mb-3"
                 >
                   <View className="flex-row items-center flex-1">
-                    <View className="w-9 h-9 rounded-full bg-brand-violet/10 border border-brand-violet/20 items-center justify-center mr-3">
-                      <IconComp size={16} color="#7C3AED" strokeWidth={2} />
+                    <View className="w-9 h-9 rounded-full bg-brand-amber/10 border border-brand-amber/20 items-center justify-center mr-3">
+                      <IconComp size={16} color="#F2AA42" strokeWidth={2} />
                     </View>
                     <View className="items-start flex-1">
                       <Text className="text-white text-xs font-bold">
@@ -174,7 +174,7 @@ export function AccountSettingsScreen() {
                       </Text>
                       {item.isVerification ? (
                         <View className="flex-row items-center mt-1">
-                          <Text className="text-brand-violet text-[9px] font-black uppercase tracking-wider mr-1.5">
+                          <Text className="text-brand-amber text-[9px] font-black uppercase tracking-wider mr-1.5">
                             {item.desc}
                           </Text>
                         </View>
@@ -187,8 +187,8 @@ export function AccountSettingsScreen() {
                   </View>
 
                   {item.isVerification ? (
-                    <View className="w-5 h-5 rounded-full bg-brand-violet/10 border border-brand-violet/20 items-center justify-center">
-                      <Check size={12} color="#7C3AED" strokeWidth={3} />
+                    <View className="w-5 h-5 rounded-full bg-brand-amber/10 border border-brand-amber/20 items-center justify-center">
+                      <Check size={12} color="#F2AA42" strokeWidth={3} />
                     </View>
                   ) : (
                     <ChevronRight size={14} color="#71717A" />

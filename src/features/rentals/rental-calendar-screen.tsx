@@ -84,17 +84,17 @@ export function RentalCalendarScreen() {
           {/* Top Left Close (X) Action */}
           <SafeAreaView edges={['top']} className="absolute top-4 left-4 z-10">
             <TouchableOpacity onPress={goBack} className="p-2">
-              <X size={26} color="#7C3AED" />
+              <X size={26} color="#F2AA42" />
             </TouchableOpacity>
           </SafeAreaView>
 
           {/* Floating Vertical Actions on the Right */}
           <SafeAreaView edges={['top']} className="absolute top-4 right-4 z-10 flex-col space-y-4 items-center">
             <TouchableOpacity className="w-11 h-11 bg-black/60 rounded-full border border-zinc-800 items-center justify-center shadow-lg">
-              <Share2 size={18} color="#7C3AED" />
+              <Share2 size={18} color="#F2AA42" />
             </TouchableOpacity>
             <TouchableOpacity className="w-11 h-11 bg-black/60 rounded-full border border-zinc-800 items-center justify-center shadow-lg">
-              <Heart size={18} color="#7C3AED" />
+              <Heart size={18} color="#F2AA42" />
             </TouchableOpacity>
           </SafeAreaView>
 
@@ -104,7 +104,7 @@ export function RentalCalendarScreen() {
               <View
                 key={i}
                 className={`w-2.5 h-2.5 rounded-full ${
-                  i === 0 ? 'bg-[#7C3AED]' : 'bg-black/60'
+                  i === 0 ? 'bg-[#F2AA42]' : 'bg-black/60'
                 }`}
               />
             ))}
@@ -118,8 +118,8 @@ export function RentalCalendarScreen() {
             <Text className="text-2xl font-black text-white text-left flex-1 mr-4" numberOfLines={2}>
               {selectedRental.title}
             </Text>
-            <View className="bg-black border border-[#7C3AED]/30 px-3.5 py-1.5 rounded-full">
-              <Text className="text-[10px] font-black text-[#7C3AED] uppercase tracking-wider">
+            <View className="bg-black border border-[#F2AA42]/30 px-3.5 py-1.5 rounded-full">
+              <Text className="text-[10px] font-black text-[#F2AA42] uppercase tracking-wider">
                 Bestseller
               </Text>
             </View>
@@ -132,7 +132,7 @@ export function RentalCalendarScreen() {
 
           {/* Price Layout */}
           <View className="flex-row items-baseline mb-4">
-            <Text className="text-[#7C3AED] text-sm line-through mr-3 font-semibold">
+            <Text className="text-[#F2AA42] text-sm line-through mr-3 font-semibold">
               ₹{originalPricePerDay}/Day
             </Text>
             <Text className="text-2xl font-black text-[#E05A47]">
@@ -182,10 +182,10 @@ export function RentalCalendarScreen() {
                     disabled={isBooked}
                     onPress={() => toggleDate(day)}
                     className={`w-8 h-8 rounded-full items-center justify-center ${
-                      isBooked
-                        ? 'bg-zinc-850/40 border border-transparent'
+                  isBooked
+                        ? 'bg-zinc-855/40 border border-transparent'
                         : isSelected
-                        ? 'bg-[#7C3AED]'
+                        ? 'bg-[#F2AA42]'
                         : 'bg-zinc-950 border border-zinc-800'
                     }`}
                   >
@@ -203,7 +203,7 @@ export function RentalCalendarScreen() {
 
             <View className="flex-row justify-start space-x-4 mt-5 pt-4 border-t border-zinc-800/40">
               <View className="flex-row items-center space-x-1.5">
-                <View className="w-2.5 h-2.5 bg-[#7C3AED] rounded-full" />
+                <View className="w-2.5 h-2.5 bg-[#F2AA42] rounded-full" />
                 <Text className="text-zinc-500 text-[10px] uppercase font-bold tracking-wider">
                   Selection
                 </Text>
@@ -215,8 +215,8 @@ export function RentalCalendarScreen() {
                 </Text>
               </View>
               {totalDays > 0 && (
-                <View className="ml-auto bg-[#7C3AED]/15 px-2.5 py-0.5 rounded">
-                  <Text className="text-[#7C3AED] text-[10px] font-bold">{totalDays} Days Selected</Text>
+                <View className="ml-auto bg-[#F2AA42]/15 px-2.5 py-0.5 rounded">
+                  <Text className="text-[#F2AA42] text-[10px] font-bold">{totalDays} Days Selected</Text>
                 </View>
               )}
             </View>
@@ -224,11 +224,11 @@ export function RentalCalendarScreen() {
 
           {/* Security Deposit Info */}
           <View className="bg-zinc-900 border border-zinc-800/40 p-4 rounded-2xl flex-row items-start mb-6">
-            <Shield size={18} color="#7C3AED" style={{ marginTop: 2 }} />
+            <Shield size={18} color="#F2AA42" style={{ marginTop: 2 }} />
             <View className="ml-3 flex-1 items-start">
               <View className="flex-row justify-between items-center w-full">
-                <Text className="text-[#7C3AED] text-xs font-bold">Security Deposit</Text>
-                <Text className="text-[#7C3AED] text-xs font-black">₹{selectedRental.securityDeposit}</Text>
+                <Text className="text-[#F2AA42] text-xs font-bold">Security Deposit</Text>
+                <Text className="text-[#F2AA42] text-xs font-black">₹{selectedRental.securityDeposit}</Text>
               </View>
               <Text className="text-zinc-400 text-[10px] mt-1 leading-normal text-left">
                 This amount is held as a guarantee against damages or delays. It will be{' '}
@@ -263,12 +263,12 @@ export function RentalCalendarScreen() {
       <View className="absolute bottom-20 left-0 right-0 items-center justify-center z-20 pointer-events-none">
         <TouchableOpacity
           onPress={handleScrollIndicatorPress}
-          className="w-12 h-12 bg-black rounded-full items-center justify-center border border-[#7C3AED]/20 shadow-xl pointer-events-auto"
+          className="w-12 h-12 bg-black rounded-full items-center justify-center border border-[#F2AA42]/20 shadow-xl pointer-events-auto"
         >
           {isAtBottom ? (
-            <ArrowUp size={20} color="#7C3AED" />
+            <ArrowUp size={20} color="#F2AA42" />
           ) : (
-            <ArrowDown size={20} color="#7C3AED" />
+            <ArrowDown size={20} color="#F2AA42" />
           )}
         </TouchableOpacity>
       </View>

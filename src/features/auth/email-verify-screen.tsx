@@ -17,22 +17,22 @@ export function EmailVerifyScreen() {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : "height"}
-      className="flex-1 bg-[#7C3AED]"
+      className="flex-1 bg-[#F2AA42]"
     >
       <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
         bounces={false}
         showsVerticalScrollIndicator={false}
       >
-        {/* Top Half: Violet Accent Banner */}
-        <View className="bg-[#7C3AED] items-center justify-center pt-20 pb-16 px-6">
+        {/* Top Half: Amber Accent Banner */}
+        <View className="bg-[#F2AA42] items-center justify-center pt-20 pb-16 px-6">
           <View className="w-16 h-16 bg-white rounded-3xl items-center justify-center shadow-lg mb-5">
             <Zap size={32} color="#000" strokeWidth={2.5} />
           </View>
-          <Text className="text-3xl font-black text-white text-center leading-tight">
+          <Text className="text-3xl font-black text-black text-center leading-tight">
             Welcome to{"\n"}Campus Market
           </Text>
-          <Text className="text-white/75 text-xs font-semibold text-center mt-3 max-w-[280px] leading-relaxed">
+          <Text className="text-black/75 text-xs font-semibold text-center mt-3 max-w-[280px] leading-relaxed">
             The exclusive marketplace, gig-work, and skill-swap hub for your
             hostel life.
           </Text>
@@ -63,7 +63,7 @@ export function EmailVerifyScreen() {
             label="Continue"
             onPress={handleSendEmail}
             icon={<ArrowRight size={16} color="#000" />}
-            className="w-full bg-[#7C3AED] border-[#7C3AED]"
+            className="w-full bg-[#F2AA42] border-[#F2AA42]"
             textClassName="text-black font-extrabold"
           />
 
@@ -103,7 +103,7 @@ export function EmailVerifyScreen() {
               Don't have an account?
             </Text>
             <TouchableOpacity onPress={() => setScreen("auth-profile")}>
-              <Text className="text-[#7C3AED] text-xs font-black ml-1.5">
+              <Text className="text-[#F2AA42] text-xs font-black ml-1.5">
                 Sign up
               </Text>
             </TouchableOpacity>

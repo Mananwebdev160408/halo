@@ -13,8 +13,8 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          violet: '#7C3AED',
-          violetLight: '#C4B5FD',
+          amber: '#f2a941',
+          amberLight: '#f2a941',
           charcoal: '#121212',
           card: '#1E1E1E',
           gray: '#282828',

@@ -86,14 +86,14 @@ function AppContent() {
     return <AccountSettingsScreen />;
   }
 
-  const isVioletHeaderTab = ['home', 'rentals', 'gigs', 'swap', 'profile'].includes(activeTab);
+  const isAmberHeaderTab = ['home', 'rentals', 'gigs', 'swap', 'profile'].includes(activeTab);
 
   // Render main Dashboard
   return (
     <View className="flex-1 bg-brand-charcoal text-white">
       <StatusBar style="light" />
       {/* Shared Header bar */}
-      {!isVioletHeaderTab && <HeaderBar />}
+      {!isAmberHeaderTab && <HeaderBar />}
 
       {/* Dynamic Tab Body */}
       <View className="flex-1">
@@ -122,7 +122,7 @@ function AppContent() {
               setScreen('expert-dashboard');
             }
           }}
-          className="absolute bottom-20 right-5 w-12 h-12 bg-brand-violet rounded-full items-center justify-center shadow-lg border border-brand-violet/20 z-40"
+          className="absolute bottom-20 right-5 w-12 h-12 bg-brand-amber rounded-full items-center justify-center shadow-lg border border-brand-amber/20 z-40"
         >
           <Plus size={24} color="#000" />
         </TouchableOpacity>

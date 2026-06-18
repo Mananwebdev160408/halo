@@ -38,18 +38,18 @@ export function BottomNavBar() {
             className="items-center py-1 flex-1 relative"
           >
             {active && (
-              <View className="absolute -top-1.5 left-4 right-4 h-0.5 bg-brand-violet rounded-full" />
+              <View className="absolute -top-1.5 left-4 right-4 h-0.5 bg-brand-amber rounded-full" />
             )}
 
             <btn.icon
               size={20}
               strokeWidth={1.6}
-              color={active ? "#7C3AED" : "#71717A"}
+              color={active ? "#F2AA42" : "#71717A"}
             />
             <Text
               numberOfLines={1}
               adjustsFontSizeToFit
-              className={`text-[9px] font-bold mt-1 text-center ${active ? "text-brand-violet" : "text-zinc-500"}`}
+              className={`text-[9px] font-bold mt-1 text-center ${active ? "text-brand-amber" : "text-zinc-500"}`}
             >
               {btn.label}
             </Text>

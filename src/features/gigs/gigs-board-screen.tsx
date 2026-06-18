@@ -18,25 +18,31 @@ export function GigsBoardScreen() {
   const insets = useSafeAreaInsets();
   const categories = ['All Gigs', 'Food', 'Laundry', 'Stationery'];
 
+  const formatCategoryName = (name: string) => {
+    const lower = name.toLowerCase();
+    if (lower === 'all') return 'All';
+    if (lower === 'dorm gear') return 'Dorm gear';
+    return lower.charAt(0).toUpperCase() + lower.slice(1);
+  };
+
   // Common Header Panel
-  const renderVioletHeader = (headline: string) => (
-    <View className="bg-[#7C3AED] px-5 pb-6" style={{ paddingTop: insets.top + 10 }}>
+  const renderAmberHeader = (headline: string) => (
+    <View className="bg-[#F2AA42] px-5 pb-8" style={{ paddingTop: insets.top + 10 }}>
       {/* Top greeting + Location / Filter */}
-      <View className="flex-row justify-between items-center mb-4">
-        <View className="items-start">
-          <Text className="text-white/70 text-xs font-semibold uppercase tracking-wider">Halo Gigs</Text>
-          <Text className="text-white text-lg font-black mt-0.5">Hello, {profileName || 'Mark'}!</Text>
-        </View>
+      <View className="flex-row justify-between items-center">
+        <Text className="text-neutral-800 text-base font-medium">
+          Hello, {profileName || 'Mark'}!
+        </Text>
         <TouchableOpacity
           onPress={() => setShowLocationModal(true)}
-          className="w-10 h-10 rounded-xl bg-white/15 items-center justify-center"
+          className="p-1"
         >
-          <SlidersHorizontal size={18} color="#FFFFFF" />
+          <SlidersHorizontal size={20} color="#1C1C1E" />
         </TouchableOpacity>
       </View>
 
       {/* Headline */}
-      <Text className="text-white text-2xl font-black mb-5 text-left">
+      <Text className="text-neutral-900 text-3xl font-extrabold tracking-tight mt-1 mb-5 text-left">
         {headline}
       </Text>
 
@@ -47,13 +53,13 @@ export function GigsBoardScreen() {
           return (
             <TouchableOpacity
               key={cat}
-              className="mr-5 pb-1 relative"
+              className="mr-5 pb-2 relative"
             >
-              <Text className={`text-xs font-black tracking-wider ${active ? 'text-white' : 'text-white/60'}`}>
-                {cat.toUpperCase() + ' '}
+              <Text className={`text-sm tracking-wide ${active ? 'text-neutral-900 font-bold' : 'text-neutral-800/60 font-medium'}`}>
+                {formatCategoryName(cat)}
               </Text>
               {active && (
-                <View className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
+                <View className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-neutral-900" />
               )}
             </TouchableOpacity>
           );
@@ -64,8 +70,8 @@ export function GigsBoardScreen() {
 
   if (segment === 'need') {
     return (
-      <View className="flex-1 bg-[#7C3AED]">
-        {renderVioletHeader('Discover campus gigs')}
+      <View className="flex-1 bg-[#F2AA42]">
+        {renderAmberHeader('Discover campus gigs')}
 
         {/* Dark container scrolling below */}
         <ScrollView
@@ -83,7 +89,7 @@ export function GigsBoardScreen() {
                 <Text className="text-white text-xs font-bold">Need something done?</Text>
                 <Text className="text-zinc-500 text-[10px] mt-0.5">Post an errand request for hostellers</Text>
               </View>
-              <Text className="text-brand-violet text-xs font-extrabold">Open Hub →</Text>
+              <Text className="text-brand-amber text-xs font-extrabold">Open Hub →</Text>
             </TouchableOpacity>
 
             {/* Headline stats */}
@@ -94,7 +100,7 @@ export function GigsBoardScreen() {
               </View>
               <View className="flex-1 bg-[#1c1c1e] border border-brand-border/30 p-4 rounded-3xl">
                 <Text className="text-zinc-500 text-[9px] font-bold uppercase text-left">Avg. Reward</Text>
-                <Text className="text-brand-violet text-xl font-black mt-1 text-left">₹45</Text>
+                <Text className="text-brand-amber text-xl font-black mt-1 text-left">₹45</Text>
               </View>
             </View>
 
@@ -113,13 +119,13 @@ export function GigsBoardScreen() {
                     </View>
                   </View>
                   <View className="bg-brand-charcoal border border-brand-border px-2.5 py-1 rounded-lg">
-                    <Text className="text-brand-violet text-xs font-black">₹{item.fee}</Text>
+                    <Text className="text-brand-amber text-xs font-black">₹{item.fee}</Text>
                   </View>
                 </View>
 
                 <Text className="text-white text-sm font-extrabold mb-3 text-left">{item.title}</Text>
 
-                <View className="border-l border-brand-violet/30 pl-3.5 space-y-2 mb-4 items-start">
+                <View className="border-l border-brand-amber/30 pl-3.5 space-y-2 mb-4 items-start">
                   <View className="items-start">
                     <Text className="text-zinc-500 text-[8px] uppercase font-bold">From</Text>
                     <Text className="text-zinc-300 text-xs mt-0.5">{item.from}</Text>
@@ -133,7 +139,7 @@ export function GigsBoardScreen() {
                 <View className="flex-row space-x-3">
                   <TouchableOpacity
                     onPress={() => setScreen('chat-view')}
-                    className="flex-1 bg-brand-violet py-2.5 rounded-xl items-center justify-center"
+                    className="flex-1 bg-brand-amber py-2.5 rounded-xl items-center justify-center"
                   >
                     <Text className="text-black font-extrabold text-xs">Accept Gig</Text>
                   </TouchableOpacity>
@@ -151,8 +157,8 @@ export function GigsBoardScreen() {
 
   // Provider View (I Can Help Mode)
   return (
-    <View className="flex-1 bg-[#7C3AED]">
-      {renderVioletHeader('My Gigs Activity')}
+    <View className="flex-1 bg-[#F2AA42]">
+      {renderAmberHeader('My Gigs Activity')}
 
       {/* Dark container scrolling below */}
       <ScrollView
@@ -164,14 +170,14 @@ export function GigsBoardScreen() {
           <Card className="mb-6 bg-[#1c1c1e] border-brand-border/30 rounded-3xl p-5">
             <View className="flex-row justify-between items-center mb-3">
               <Text className="text-zinc-400 text-[10px] font-bold uppercase text-left">Active Route</Text>
-              <Badge label="Tracking Live" variant="violet" className="px-2 py-0.5" />
+              <Badge label="Tracking Live" variant="amber" className="px-2 py-0.5" />
             </View>
 
             <View className="bg-brand-charcoal border border-brand-border p-4 rounded-2xl mb-4">
               <Text className="text-white text-xs font-bold text-left">MH Hostel → SR Hostel</Text>
               <View className="flex-row items-center justify-between mt-4 mb-2">
-                <View className="w-3 h-3 rounded-full bg-brand-violet" />
-                <View className="flex-1 h-0.5 bg-dashed border-t border-brand-violet/40 border-dashed mx-2" />
+                <View className="w-3 h-3 rounded-full bg-brand-amber" />
+                <View className="flex-1 h-0.5 bg-dashed border-t border-brand-amber/40 border-dashed mx-2" />
                 <View className="w-3 h-3 rounded-full bg-brand-red" />
               </View>
               <View className="flex-row justify-between">
@@ -196,10 +202,10 @@ export function GigsBoardScreen() {
             </View>
             <View className="border-l border-brand-border pl-6 pr-4 items-start">
               <Text className="text-zinc-400 text-[9px] font-bold uppercase">Karma points</Text>
-              <Text className="text-brand-violet text-lg font-black mt-1">+12.0</Text>
+              <Text className="text-brand-amber text-lg font-black mt-1">+12.0</Text>
             </View>
-            <View className="w-10 h-10 rounded-full bg-brand-violet/10 items-center justify-center">
-              <Award size={18} color="#7C3AED" />
+            <View className="w-10 h-10 rounded-full bg-brand-amber/10 items-center justify-center">
+              <Award size={18} color="#F2AA42" />
             </View>
           </Card>
 
@@ -214,7 +220,7 @@ export function GigsBoardScreen() {
             <Card key={idx} className="mb-4 bg-[#1c1c1e] border-brand-border/30 rounded-3xl p-5">
               <View className="flex-row justify-between items-center mb-2">
                 <Text className="text-white text-xs font-bold">{item.name}</Text>
-                <Text className="text-brand-violet text-xs font-black">₹{item.fee}</Text>
+                <Text className="text-brand-amber text-xs font-black">₹{item.fee}</Text>
               </View>
               <Text className="text-zinc-300 text-sm font-semibold italic mb-3 text-left">
                 "{item.title}"
@@ -224,7 +230,7 @@ export function GigsBoardScreen() {
               <View className="flex-row space-x-2.5">
                 <TouchableOpacity
                   onPress={() => setScreen('chat-view')}
-                  className="flex-1 bg-brand-violet py-2.5 rounded-xl items-center justify-center"
+                  className="flex-1 bg-brand-amber py-2.5 rounded-xl items-center justify-center"
                 >
                   <Text className="text-black font-extrabold text-xs">Accept</Text>
                 </TouchableOpacity>
