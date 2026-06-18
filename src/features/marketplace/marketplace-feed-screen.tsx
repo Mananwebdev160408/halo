@@ -19,7 +19,10 @@ export function MarketplaceFeedScreen() {
     segment,
     setSelectedProduct,
     setScreen,
-    setHomeSubScreen,
+    filterHostel,
+    sortBy,
+    minPrice,
+    maxPrice,
   } = useAppContext();
 
   const insets = useSafeAreaInsets();
@@ -27,7 +30,31 @@ export function MarketplaceFeedScreen() {
   // Filter products for marketplace
   const filteredProducts = marketplaceItems
     .filter((item) => marketFilter === 'All' || item.category === marketFilter)
-    .filter((item) => item.title.toLowerCase().includes(marketSearch.toLowerCase()));
+    .filter((item) => item.title.toLowerCase().includes(marketSearch.toLowerCase()))
+    .filter((item) => {
+      if (filterHostel === 'All' || !filterHostel) return true;
+      return item.hostel.toLowerCase().includes(filterHostel.toLowerCase()) || filterHostel.toLowerCase().includes(item.hostel.toLowerCase());
+    })
+    .filter((item) => {
+      const min = minPrice ? parseInt(minPrice) : 0;
+      const max = maxPrice ? parseInt(maxPrice) : Infinity;
+      return item.price >= min && item.price <= max;
+    });
+
+  // Sort products
+  if (sortBy === 'price-low') {
+    filteredProducts.sort((a, b) => a.price - b.price);
+  } else if (sortBy === 'price-high') {
+    filteredProducts.sort((a, b) => b.price - a.price);
+  } else if (sortBy === 'rating') {
+    filteredProducts.sort((a, b) => parseFloat(b.sellerRating) - parseFloat(a.sellerRating));
+  } else if (sortBy === 'newest') {
+    filteredProducts.sort((a, b) => {
+      const aTime = a.id.startsWith('m_') ? parseInt(a.id.split('_')[1]) : 0;
+      const bTime = b.id.startsWith('m_') ? parseInt(b.id.split('_')[1]) : 0;
+      return bTime - aTime;
+    });
+  }
 
   const categories = ['All', 'Electronics', 'Books', 'Dorm Gear'];
 
@@ -37,14 +64,8 @@ export function MarketplaceFeedScreen() {
       {/* Top greeting + Location / Filter */}
       <View className="flex-row justify-between items-center mb-4">
         <View className="flex-row items-center">
-          <TouchableOpacity
-            onPress={() => setHomeSubScreen('directory')}
-            className="w-8 h-8 rounded-lg bg-black/10 items-center justify-center mr-3"
-          >
-            <ArrowLeft size={16} color="#121212" />
-          </TouchableOpacity>
           <View className="items-start">
-            <Text className="text-[#121212]/75 text-xs font-semibold uppercase tracking-wider">Campus Market</Text>
+            <Text className="text-[#121212]/75 text-xs font-semibold uppercase tracking-wider">Halo</Text>
             <Text className="text-[#121212] text-lg font-black mt-0.5">Hello, {profileName || 'Mark'}!</Text>
           </View>
         </View>
@@ -55,6 +76,7 @@ export function MarketplaceFeedScreen() {
           <SlidersHorizontal size={18} color="#121212" />
         </TouchableOpacity>
       </View>
+
 
       {/* Headline */}
       <Text className="text-[#121212] text-2xl font-black mb-5 text-left">
@@ -128,7 +150,8 @@ export function MarketplaceFeedScreen() {
                       <View className="flex-row justify-between items-start mb-3">
                         <View className="items-start">
                           <Text className="text-white font-black text-sm text-left">{item.title}</Text>
-                          <Text className="text-brand-gold font-extrabold text-xs mt-1">₹{item.price.toLocaleString()}</Text>
+                          <Text className="text-zinc-400 text-xs mt-0.5">By {item.sellerName}</Text>
+                          <Text className="text-brand-gold font-extrabold text-xs mt-1.5">₹{item.price.toLocaleString()}</Text>
                         </View>
                         <View className="bg-black px-4 py-1.5 rounded-full border border-brand-gold/30">
                           <Text className="text-brand-gold text-[9px] font-black uppercase tracking-wider">Bestseller</Text>
@@ -157,7 +180,8 @@ export function MarketplaceFeedScreen() {
                       <Text className="text-white font-black text-xs text-left" numberOfLines={1}>
                         {item.title}
                       </Text>
-                      <Text className="text-brand-gold font-extrabold text-[11px] mt-1">
+                      <Text className="text-zinc-400 text-[9px] mt-0.5" numberOfLines={1}>By {item.sellerName}</Text>
+                      <Text className="text-brand-gold font-extrabold text-[11px] mt-1.5">
                         ₹{item.price.toLocaleString()}
                       </Text>
                     </View>
@@ -198,11 +222,11 @@ export function MarketplaceFeedScreen() {
           {/* Active Listings Header */}
           <View className="flex-row justify-between mb-5">
             <View className="flex-1 bg-brand-card border border-brand-border p-4 rounded-3xl mr-3">
-              <Text className="text-zinc-550 text-[9px] font-bold uppercase text-left">Potential Sales</Text>
+              <Text className="text-zinc-400 text-[9px] font-bold uppercase text-left">Potential Sales</Text>
               <Text className="text-brand-gold text-xl font-black mt-1 text-left">₹14.2k</Text>
             </View>
             <View className="flex-1 bg-brand-card border border-brand-border p-4 rounded-3xl">
-              <Text className="text-zinc-555 text-[9px] font-bold uppercase text-left">Items Sold</Text>
+              <Text className="text-zinc-400 text-[9px] font-bold uppercase text-left">Items Sold</Text>
               <Text className="text-white text-xl font-black mt-1 text-left">08</Text>
             </View>
           </View>
@@ -210,7 +234,7 @@ export function MarketplaceFeedScreen() {
 
       <View className="flex-row justify-between items-center mb-4">
         <Text className="text-white font-extrabold text-xs uppercase tracking-wider">Active Listings</Text>
-        <Text className="text-zinc-555 text-xs">3 Items</Text>
+        <Text className="text-zinc-400 text-xs">3 Items</Text>
       </View>
 
       {/* Seller Inventory Lists */}
@@ -219,7 +243,7 @@ export function MarketplaceFeedScreen() {
           <View className="flex-row justify-between items-center mb-2.5">
             <View className="items-start">
               <Text className="text-white font-extrabold text-sm text-left">{item.title}</Text>
-              <Text className="text-zinc-555 text-[10px] text-left">{item.cat} • {item.cond}</Text>
+              <Text className="text-zinc-400 text-[10px] text-left">{item.cat} • {item.cond}</Text>
             </View>
             <Text className="text-brand-red text-sm font-black">₹{item.price}</Text>
           </View>

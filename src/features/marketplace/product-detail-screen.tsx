@@ -1,145 +1,197 @@
-import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Image, Alert } from 'react-native';
+import React, { useState, useRef } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ArrowLeft, Heart, Share2, MessageSquare, Phone, ChevronDown } from 'lucide-react-native';
+import { X, Heart, Share2, ShoppingBag, ArrowDown, ArrowUp } from 'lucide-react-native';
 import { useAppContext } from '../../context/app-context';
-import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
 import { Card } from '../../components/ui/card';
 
 export function ProductDetailScreen() {
   const { selectedProduct, goBack, setScreen } = useAppContext();
+  const scrollRef = useRef<ScrollView>(null);
+  const [isAtBottom, setIsAtBottom] = useState(false);
 
   if (!selectedProduct) return null;
 
   // Strikethrough calculation for mock price
   const originalPrice = Math.round(selectedProduct.price * 1.3);
 
+  // Generate specs based on product category/title
+  const getSpecs = () => {
+    const title = selectedProduct.title.toLowerCase();
+    const cat = selectedProduct.category.toLowerCase();
+
+    if (title.includes('sony') || cat.includes('electronic')) {
+      if (title.includes('keyboard')) {
+        return ['Wireless', 'Tactile Brown', 'RGB LED'];
+      }
+      return ['Active ANC', '30h battery', 'Travel case'];
+    }
+    if (cat.includes('desk') || cat.includes('gear') || cat.includes('furniture')) {
+      if (title.includes('kettle')) {
+        return ['1.5 Liters', 'Fast boil', 'Auto cut-off'];
+      }
+      return ['Sturdy wood', 'Desk drawers', 'Compact'];
+    }
+    if (cat.includes('book') || title.includes('hoodie') || title.includes('coat')) {
+      return ['Size L', 'Oversized fit', 'Soft fabric'];
+    }
+    return ['Verified', 'Immediate Pickup', 'Safe Exchange'];
+  };
+
+  const handleScroll = (event: any) => {
+    const offsetY = event.nativeEvent.contentOffset.y;
+    if (offsetY > 120) {
+      setIsAtBottom(true);
+    } else {
+      setIsAtBottom(false);
+    }
+  };
+
+  const handleScrollIndicatorPress = () => {
+    if (isAtBottom) {
+      scrollRef.current?.scrollTo({ y: 0, animated: true });
+    } else {
+      scrollRef.current?.scrollToEnd({ animated: true });
+    }
+  };
+
+  const specs = getSpecs();
+
   return (
-    <View className="flex-1 bg-brand-charcoal w-full">
-      <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 100 }} showsVerticalScrollIndicator={false}>
+    <View className="flex-1 bg-brand-charcoal w-full relative">
+      <ScrollView
+        ref={scrollRef}
+        className="flex-1"
+        contentContainerStyle={{ paddingBottom: 0 }}
+        showsVerticalScrollIndicator={false}
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
+      >
         {/* Large Product Image Container */}
-        <View className="relative h-96 bg-zinc-955 w-full">
-          <Image source={{ uri: selectedProduct.image }} className="w-full h-full object-cover" />
+        <View className="relative h-[400px] bg-brand-charcoal w-full">
+          <Image
+            source={{ uri: selectedProduct.image }}
+            className="w-full h-full object-cover"
+          />
           
-          {/* Top Left Close (Back) Action */}
+          {/* Top Left Close (X) Action */}
           <SafeAreaView edges={['top']} className="absolute top-4 left-4 z-10">
-            <TouchableOpacity
-              onPress={goBack}
-              className="w-10 h-10 bg-black/60 rounded-full border border-brand-border items-center justify-center"
-            >
-              <ArrowLeft size={18} color="#FFF" />
+            <TouchableOpacity onPress={goBack} className="p-2">
+              <X size={26} color="#eeb13d" />
             </TouchableOpacity>
           </SafeAreaView>
 
           {/* Floating Vertical Actions on the Right */}
-          <SafeAreaView edges={['top']} className="absolute top-4 right-4 z-10 flex-col space-y-3 items-center">
-            <TouchableOpacity className="w-11 h-11 bg-black/60 rounded-full border border-brand-border items-center justify-center shadow-lg">
-              <Share2 size={18} color="#FFF" />
+          <SafeAreaView edges={['top']} className="absolute top-4 right-4 z-10 flex-col space-y-4 items-center">
+            <TouchableOpacity className="w-11 h-11 bg-black/60 rounded-full border border-zinc-800 items-center justify-center shadow-lg">
+              <Share2 size={18} color="#eeb13d" />
             </TouchableOpacity>
-            <TouchableOpacity className="w-11 h-11 bg-black/60 rounded-full border border-brand-border items-center justify-center shadow-lg">
-              <Heart size={18} color="#E05A47" />
+            <TouchableOpacity className="w-11 h-11 bg-black/60 rounded-full border border-zinc-800 items-center justify-center shadow-lg">
+              <Heart size={18} color="#eeb13d" />
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => setScreen('chat-view')}
-              className="w-12 h-12 bg-brand-gold rounded-full items-center justify-center shadow-lg"
+              className="w-12 h-12 bg-[#eeb13d] rounded-full items-center justify-center shadow-lg"
             >
-              <MessageSquare size={20} color="#000" />
+              <ShoppingBag size={20} color="#000" />
             </TouchableOpacity>
           </SafeAreaView>
 
           {/* Slider Pagination Indicator Dots */}
-          <View className="absolute bottom-4 left-0 right-0 flex-row justify-center space-x-2">
+          <View className="absolute bottom-12 left-0 right-0 flex-row justify-center space-x-2.5">
             {[1, 2, 3, 4].map((dot, i) => (
               <View
                 key={i}
-                className={`w-2 h-2 rounded-full ${
-                  i === 0 ? 'bg-brand-gold w-4' : 'bg-white/40'
+                className={`w-2.5 h-2.5 rounded-full ${
+                  i === 0 ? 'bg-[#eeb13d]' : 'bg-black/60'
                 }`}
               />
             ))}
           </View>
         </View>
 
-        {/* Content Body */}
-        <View className="px-5 pt-6 w-full">
-          {/* Title & Condition Badge */}
-          <View className="flex-row items-center space-x-2.5 mb-2.5">
-            <Text className="text-2xl font-black text-white text-left flex-1" numberOfLines={2}>
+        {/* Content Body / Detail Card */}
+        <View className="px-6 pt-8 pb-32 bg-[#1c1c1e] rounded-t-[32px] -mt-8 w-full min-h-[500px] border-t border-zinc-800/40">
+          {/* Title & Bestseller Badge */}
+          <View className="flex-row justify-between items-start mb-2">
+            <Text className="text-2xl font-black text-white text-left flex-1 mr-4" numberOfLines={2}>
               {selectedProduct.title}
             </Text>
-            <Badge label={selectedProduct.condition} variant="solid" className="px-2.5 py-1 bg-black" />
+            <View className="bg-black border border-[#eeb13d]/30 px-3.5 py-1.5 rounded-full">
+              <Text className="text-[10px] font-black text-[#eeb13d] uppercase tracking-wider">
+                Bestseller
+              </Text>
+            </View>
           </View>
 
           {/* Subtitle */}
-          <Text className="text-zinc-500 text-sm font-semibold mb-4 text-left">
+          <Text className="text-zinc-400 text-sm font-semibold mb-4 text-left">
             {selectedProduct.category} • {selectedProduct.hostel}
           </Text>
 
           {/* Price Layout: Original with Strikethrough & Active Bold Price */}
-          <View className="flex-row items-baseline mb-5">
-            <Text className="text-zinc-500 text-sm line-through mr-2 font-medium">
+          <View className="flex-row items-baseline mb-4">
+            <Text className="text-[#eeb13d] text-sm line-through mr-3 font-semibold">
               ₹{originalPrice.toLocaleString()}
             </Text>
-            <Text className="text-3xl font-black text-brand-red">
+            <Text className="text-2xl font-black text-[#E05A47]">
               ₹{selectedProduct.price.toLocaleString()}
             </Text>
           </View>
 
+          {/* Divider */}
+          <View className="h-[1px] bg-zinc-800/60 my-4 w-full" />
+
           {/* Specification Tags */}
-          <View className="flex-row flex-wrap gap-2.5 mb-6">
-            <Badge label="Verified Campus Item" variant="outline" className="py-2" />
-            <Badge label="Immediate Pickup" variant="outline" className="py-2" />
-            <Badge label="Safe Exchange Only" variant="gold" className="py-2" />
+          <View className="flex-row flex-wrap gap-2.5 my-2">
+            {specs.map((spec, i) => (
+              <View key={i} className="px-4 py-2 bg-black/40 border border-zinc-800/50 rounded-full">
+                <Text className="text-white text-xs font-semibold">{spec}</Text>
+              </View>
+            ))}
           </View>
 
+          {/* Divider */}
+          <View className="h-[1px] bg-zinc-800/60 my-4 w-full" />
+
           {/* Description */}
-          <Text className="text-white text-base font-extrabold mb-2 text-left">Description</Text>
-          <Text className="text-zinc-400 text-sm leading-relaxed mb-6 text-left">
+          <Text className="text-white text-base font-extrabold mb-3 text-left">Description</Text>
+          <Text className="text-zinc-400 text-sm leading-relaxed text-left mb-6 font-medium">
             {selectedProduct.description}
           </Text>
 
           {/* Seller Profile Card */}
-          <Card className="flex-row items-center mb-6 p-4 bg-brand-card">
+          <Card className="flex-row items-center mb-6 p-4 bg-zinc-900 border border-zinc-800/40 rounded-2xl">
             <Image
               source={{ uri: selectedProduct.sellerAvatar }}
               className="w-12 h-12 rounded-full object-cover"
             />
             <View className="ml-3 flex-1 items-start">
               <Text className="text-white text-sm font-bold">{selectedProduct.sellerName}</Text>
-              <Text className="text-zinc-500 text-xs mt-0.5">
+              <Text className="text-zinc-400 text-xs mt-0.5">
                 ★ {selectedProduct.sellerRating} • {selectedProduct.sellerDeals} deals completed
               </Text>
             </View>
-            <TouchableOpacity className="bg-brand-charcoal border border-brand-border px-3 py-1.5 rounded-lg">
+            <TouchableOpacity className="bg-[#1c1c1e] border border-zinc-800 px-3.5 py-2 rounded-lg">
               <Text className="text-zinc-400 text-xs font-bold">Profile</Text>
             </TouchableOpacity>
           </Card>
-
-          {/* Swipe Down Indicator */}
-          <View className="items-center py-2 mb-4">
-            <ChevronDown size={20} color="#71717A" />
-          </View>
         </View>
       </ScrollView>
 
-      {/* Footer sticky actions */}
-      <SafeAreaView edges={['bottom']} className="absolute bottom-0 left-0 right-0 bg-brand-charcoal/90 border-t border-brand-border py-3.5 px-5 flex-row space-x-3 items-center w-full">
+      {/* Floating Scroll Indicator Down/Up Arrow */}
+      <View className="absolute bottom-6 left-0 right-0 items-center justify-center z-20 pointer-events-none">
         <TouchableOpacity
-          onPress={() => Alert.alert('Call Seller', `Connecting to ${selectedProduct.sellerName}...`)}
-          className="flex-1 border border-brand-border bg-brand-card py-3.5 rounded-xl flex-row justify-center items-center"
+          onPress={handleScrollIndicatorPress}
+          className="w-12 h-12 bg-black rounded-full items-center justify-center border border-[#eeb13d]/20 shadow-xl pointer-events-auto"
         >
-          <Phone size={16} color="#FFF" />
-          <Text className="text-white font-bold text-sm ml-2">Tap to Call</Text>
+          {isAtBottom ? (
+            <ArrowUp size={20} color="#eeb13d" />
+          ) : (
+            <ArrowDown size={20} color="#eeb13d" />
+          )}
         </TouchableOpacity>
-
-        <Button
-          label="Ghost Chat"
-          onPress={() => setScreen('chat-view')}
-          icon={<MessageSquare size={16} color="#000" />}
-          className="flex-1"
-        />
-      </SafeAreaView>
+      </View>
     </View>
   );
 }

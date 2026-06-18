@@ -28,7 +28,7 @@ export function ClaimModal() {
         </View>
 
         <View className="bg-brand-charcoal p-3 rounded-xl border border-brand-border mb-5 items-start">
-          <Text className="text-zinc-555 text-[10px] font-bold uppercase text-left">Security Question</Text>
+          <Text className="text-zinc-400 text-[10px] font-bold uppercase text-left">Security Question</Text>
           <Text className="text-brand-gold text-xs mt-1 font-semibold text-left">
             {selectedLostItem.securityQuestion}
           </Text>

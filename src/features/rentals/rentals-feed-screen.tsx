@@ -16,15 +16,19 @@ export function RentalsFeedScreen() {
     setRentalFilter,
     setSelectedRental,
     setScreen,
+    filterHostel,
   } = useAppContext();
 
   const insets = useSafeAreaInsets();
   const categories = ['All', 'Academic', 'Utility', 'Electronics'];
 
   // Filter rentals
-  const filteredRentals = rentalItems.filter(
-    (item) => rentalFilter === 'All' || item.category === rentalFilter
-  );
+  const filteredRentals = rentalItems
+    .filter((item) => rentalFilter === 'All' || item.category === rentalFilter)
+    .filter((item) => {
+      if (filterHostel === 'All' || !filterHostel) return true;
+      return item.hostel.toLowerCase().includes(filterHostel.toLowerCase()) || filterHostel.toLowerCase().includes(item.hostel.toLowerCase());
+    });
 
   // Common Header Panel
   const renderYellowHeader = (headline: string) => (
@@ -32,7 +36,7 @@ export function RentalsFeedScreen() {
       {/* Top greeting + Location / Filter */}
       <View className="flex-row justify-between items-center mb-4">
         <View className="items-start">
-          <Text className="text-[#121212]/75 text-xs font-semibold uppercase tracking-wider">Campus Rentals</Text>
+          <Text className="text-[#121212]/75 text-xs font-semibold uppercase tracking-wider">Halo Rentals</Text>
           <Text className="text-[#121212] text-lg font-black mt-0.5">Hello, {profileName || 'Mark'}!</Text>
         </View>
         <TouchableOpacity
@@ -128,7 +132,7 @@ export function RentalsFeedScreen() {
                           <Text className="text-brand-gold font-extrabold text-xs mt-1">₹{item.pricePerDay}/Day</Text>
                           <View className="flex-row items-center space-x-1 mt-1">
                             <MapPin size={9} color="#71717A" />
-                            <Text className="text-zinc-550 text-[9px]">{item.hostel}</Text>
+                            <Text className="text-zinc-400 text-[9px]">{item.hostel}</Text>
                           </View>
                         </View>
                         <View className="bg-black px-4 py-1.5 rounded-full border border-brand-gold/30">
@@ -160,7 +164,7 @@ export function RentalsFeedScreen() {
                       </Text>
                       <View className="flex-row items-center mt-1 w-full">
                         <MapPin size={8} color="#71717A" />
-                        <Text className="text-zinc-550 text-[8px] ml-1" numberOfLines={1}>{item.hostel}</Text>
+                        <Text className="text-zinc-400 text-[8px] ml-1" numberOfLines={1}>{item.hostel}</Text>
                       </View>
                     </View>
                     <View className="h-28 bg-zinc-900/40 rounded-2xl relative overflow-hidden flex items-center justify-center">

@@ -16,7 +16,7 @@ export function EmailVerifyScreen() {
           <Layers size={36} color="#DF9B31" />
         </View>
         <Text className="text-3xl font-black text-white tracking-tight text-center uppercase">
-          Campus Market
+          Halo
         </Text>
         <Text className="text-zinc-400 text-sm mt-2 text-center max-w-xs leading-relaxed">
           The exclusive marketplace, gig-work, and skill-swap hub for your hostel life.

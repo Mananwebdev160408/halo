@@ -164,7 +164,7 @@ export function DirectoryScreen() {
 
                 <View className="mt-4 items-start">
                   <Text className="text-white text-base font-extrabold text-left">{card.title}</Text>
-                  <Text className="text-zinc-550 text-[10px] leading-relaxed mt-1 text-left">
+                  <Text className="text-zinc-400 text-[10px] leading-relaxed mt-1 text-left">
                     {card.desc}
                   </Text>
                 </View>

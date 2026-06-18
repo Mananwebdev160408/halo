@@ -113,7 +113,7 @@ export function ExpertDashboardScreen() {
               <View className="flex-row items-center justify-between mb-3">
                 <View className="items-start">
                   <Text className="text-white font-extrabold text-sm">{skill.teaching}</Text>
-                  <Text className="text-zinc-550 text-[10px] mt-0.5 font-bold uppercase">Wants in Swap:</Text>
+                  <Text className="text-zinc-400 text-[10px] mt-0.5 font-bold uppercase">Wants in Swap:</Text>
                   <Text className="text-brand-gold text-xs font-semibold mt-0.5">{skill.wants}</Text>
                 </View>
                 <Badge label="+15 XP" variant="gold" />

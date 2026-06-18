@@ -45,7 +45,7 @@ export function LostFoundScreen() {
               <View className="flex-row items-center space-x-1.5 mb-4">
                 <MapPin size={12} color="#71717A" />
                 <Text className="text-zinc-500 text-xs">{item.location}</Text>
-                <Text className="text-zinc-650">•</Text>
+                <Text className="text-zinc-500">•</Text>
                 <Clock size={12} color="#71717A" />
                 <Text className="text-zinc-500 text-xs">{item.time}</Text>
               </View>

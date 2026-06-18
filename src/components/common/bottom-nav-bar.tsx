@@ -8,7 +8,7 @@ export function BottomNavBar() {
   const { activeTab, setActiveTab, setScreen, setHomeSubScreen } = useAppContext();
 
   const tabs = [
-    { label: 'Home', tab: 'home' as TabState, icon: Layers },
+    { label: 'Marketplace', tab: 'home' as TabState, icon: Layers },
     { label: 'Rentals', tab: 'rentals' as TabState, icon: Calendar },
     { label: 'Gigs', tab: 'gigs' as TabState, icon: Briefcase },
     { label: 'Swap', tab: 'swap' as TabState, icon: Award },
@@ -25,10 +25,10 @@ export function BottomNavBar() {
             onPress={() => {
               setActiveTab(btn.tab);
               setScreen('dashboard');
-              if (btn.tab === 'home') setHomeSubScreen('directory');
             }}
             className="items-center py-1 w-14"
           >
+
             <btn.icon size={20} color={active ? '#DF9B31' : '#71717A'} />
             <Text className={`text-[9px] font-bold mt-1 ${active ? 'text-brand-gold' : 'text-zinc-500'}`}>
               {btn.label}

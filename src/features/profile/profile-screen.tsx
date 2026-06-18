@@ -29,7 +29,7 @@ export function ProfileScreen() {
         </View>
 
         <Text className="text-xl font-bold text-white mt-3">{profileName || 'Arjun Mehta'}</Text>
-        <Text className="text-zinc-550 text-xs mt-1">
+        <Text className="text-zinc-400 text-xs mt-1">
           {selectedYear} • {profilePhone || '+91 98765 43210'}
         </Text>
         <Badge label="PRO VERIFIED" variant="gold" className="mt-2.5 px-3 py-1" />
@@ -67,7 +67,7 @@ export function ProfileScreen() {
           <Text className="text-brand-red text-lg font-black mt-1 text-left">₹12,450</Text>
         </Card>
         <Card className="flex-1 p-4 bg-brand-card">
-          <Text className="text-zinc-555 text-[9px] font-bold uppercase text-left">Reputation Karma</Text>
+          <Text className="text-zinc-400 text-[9px] font-bold uppercase text-left">Reputation Karma</Text>
           <Text className="text-brand-gold text-lg font-black mt-1 text-left">942</Text>
         </Card>
       </View>
@@ -124,7 +124,7 @@ export function ProfileScreen() {
             </View>
             <View className="ml-3 items-start">
               <Text className="text-white text-xs font-bold">{ledger.title}</Text>
-              <Text className="text-zinc-555 text-[9px] mt-0.5">{ledger.date}</Text>
+              <Text className="text-zinc-400 text-[9px] mt-0.5">{ledger.date}</Text>
             </View>
           </View>
           <Text

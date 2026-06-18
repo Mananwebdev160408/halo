@@ -50,7 +50,7 @@ export function PostItemScreen() {
               <Layers size={24} color="#DF9B31" />
             </View>
             <Text className="text-white text-xs font-bold">Add up to 4 high-quality photos</Text>
-            <Text className="text-zinc-650 text-[10px] mt-1 mb-4">Take bright, clear photos from multiple angles.</Text>
+            <Text className="text-zinc-500 text-[10px] mt-1 mb-4">Take bright, clear photos from multiple angles.</Text>
             <View className="flex-row space-x-3">
               <TouchableOpacity className="bg-brand-charcoal border border-brand-border px-4 py-2 rounded-xl">
                 <Text className="text-zinc-400 text-xs font-bold">Camera</Text>

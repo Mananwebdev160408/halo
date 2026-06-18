@@ -43,6 +43,8 @@ interface AppContextType {
   setProfilePhone: (phone: string) => void;
   selectedHostel: string;
   setSelectedHostel: (hostel: string) => void;
+  filterHostel: string;
+  setFilterHostel: (hostel: string) => void;
   selectedYear: string;
   setSelectedYear: (year: string) => void;
 
@@ -77,6 +79,13 @@ interface AppContextType {
   setMarketSearch: (search: string) => void;
   rentalFilter: string;
   setRentalFilter: (filter: string) => void;
+
+  sortBy: string;
+  setSortBy: (sort: string) => void;
+  minPrice: string;
+  setMinPrice: (price: string) => void;
+  maxPrice: string;
+  setMaxPrice: (price: string) => void;
 
   // Form Inputs
   chatMessage: string;
@@ -121,8 +130,9 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
   const [screen, setScreenState] = useState<ScreenState>('auth-email');
   const [screenHistory, setScreenHistory] = useState<ScreenState[]>(['auth-email']);
   const [activeTab, setActiveTab] = useState<TabState>('home');
-  const [homeSubScreen, setHomeSubScreen] = useState<HomeSubScreenState>('directory');
+  const [homeSubScreen, setHomeSubScreen] = useState<HomeSubScreenState>('marketplace');
   const [segment, setSegment] = useState<'need' | 'provide'>('need');
+
 
   const navigate = (newScreen: ScreenState) => {
     setScreenHistory((prev) => [...prev, newScreen]);
@@ -143,6 +153,7 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
   const [profileName, setProfileName] = useState('');
   const [profilePhone, setProfilePhone] = useState('');
   const [selectedHostel, setSelectedHostel] = useState('SR Hostel');
+  const [filterHostel, setFilterHostel] = useState('All');
   const [selectedYear, setSelectedYear] = useState('2nd Year');
 
   // App Global State
@@ -168,6 +179,10 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
   const [marketFilter, setMarketFilter] = useState('All');
   const [marketSearch, setMarketSearch] = useState('');
   const [rentalFilter, setRentalFilter] = useState('All');
+
+  const [sortBy, setSortBy] = useState('newest');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
 
   // Input states
   const [chatMessage, setChatMessage] = useState('');
@@ -355,6 +370,8 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
         setProfilePhone,
         selectedHostel,
         setSelectedHostel,
+        filterHostel,
+        setFilterHostel,
         selectedYear,
         setSelectedYear,
 
@@ -386,6 +403,13 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
         setMarketSearch,
         rentalFilter,
         setRentalFilter,
+
+        sortBy,
+        setSortBy,
+        minPrice,
+        setMinPrice,
+        maxPrice,
+        setMaxPrice,
 
         chatMessage,
         setChatMessage,

@@ -24,7 +24,7 @@ export function GigsBoardScreen() {
       {/* Top greeting + Location / Filter */}
       <View className="flex-row justify-between items-center mb-4">
         <View className="items-start">
-          <Text className="text-[#121212]/75 text-xs font-semibold uppercase tracking-wider">Campus Gigs</Text>
+          <Text className="text-[#121212]/75 text-xs font-semibold uppercase tracking-wider">Halo Gigs</Text>
           <Text className="text-[#121212] text-lg font-black mt-0.5">Hello, {profileName || 'Mark'}!</Text>
         </View>
         <TouchableOpacity
@@ -109,7 +109,7 @@ export function GigsBoardScreen() {
                     <Image source={{ uri: item.userAvatar }} className="w-8 h-8 rounded-full object-cover" />
                     <View className="ml-2.5 items-start">
                       <Text className="text-white text-xs font-bold">{item.userName}</Text>
-                      <Text className="text-zinc-550 text-[9px]">{item.time}</Text>
+                      <Text className="text-zinc-400 text-[9px]">{item.time}</Text>
                     </View>
                   </View>
                   <View className="bg-brand-charcoal border border-brand-border px-2.5 py-1 rounded-lg">
@@ -163,7 +163,7 @@ export function GigsBoardScreen() {
         <View className="px-5">
           <Card className="mb-6 bg-[#1c1c1e] border-brand-border/30 rounded-3xl p-5">
             <View className="flex-row justify-between items-center mb-3">
-              <Text className="text-zinc-550 text-[10px] font-bold uppercase text-left">Active Route</Text>
+              <Text className="text-zinc-400 text-[10px] font-bold uppercase text-left">Active Route</Text>
               <Badge label="Tracking Live" variant="gold" className="px-2 py-0.5" />
             </View>
 
@@ -176,7 +176,7 @@ export function GigsBoardScreen() {
               </View>
               <View className="flex-row justify-between">
                 <Text className="text-zinc-500 text-[9px]">MH Hostel</Text>
-                <Text className="text-zinc-550 text-[9px]">Est. 8 min</Text>
+                <Text className="text-zinc-400 text-[9px]">Est. 8 min</Text>
                 <Text className="text-zinc-500 text-[9px]">SR Hostel</Text>
               </View>
             </View>
@@ -191,11 +191,11 @@ export function GigsBoardScreen() {
 
           <Card className="flex-row justify-between items-center mb-6 bg-[#1c1c1e] border-brand-border/30 rounded-3xl p-5">
             <View className="items-start">
-              <Text className="text-zinc-550 text-[9px] font-bold uppercase">Weekly Earnings</Text>
+              <Text className="text-zinc-400 text-[9px] font-bold uppercase">Weekly Earnings</Text>
               <Text className="text-white text-lg font-black mt-1">₹150</Text>
             </View>
             <View className="border-l border-brand-border pl-6 pr-4 items-start">
-              <Text className="text-zinc-550 text-[9px] font-bold uppercase">Karma points</Text>
+              <Text className="text-zinc-400 text-[9px] font-bold uppercase">Karma points</Text>
               <Text className="text-brand-gold text-lg font-black mt-1">+12.0</Text>
             </View>
             <View className="w-10 h-10 rounded-full bg-brand-gold/10 items-center justify-center">

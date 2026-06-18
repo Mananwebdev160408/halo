@@ -15,7 +15,6 @@ import { LocationModal } from '../components/common/location-modal';
 import { EmailVerifyScreen } from '../features/auth/email-verify-screen';
 import { OtpVerifyScreen } from '../features/auth/otp-verify-screen';
 import { ProfileSetupScreen } from '../features/auth/profile-setup-screen';
-import { DirectoryScreen } from '../features/dashboard/directory-screen';
 import { MarketplaceFeedScreen } from '../features/marketplace/marketplace-feed-screen';
 import { ProductDetailScreen } from '../features/marketplace/product-detail-screen';
 import { PostItemScreen } from '../features/marketplace/post-item-screen';
@@ -38,7 +37,6 @@ function AppContent() {
     screen,
     setScreen,
     activeTab,
-    homeSubScreen,
     setShowPostNeedModal,
   } = useAppContext();
 
@@ -91,13 +89,13 @@ function AppContent() {
 
       {/* Dynamic Tab Body */}
       <View className="flex-1">
-        {activeTab === 'home' && homeSubScreen === 'directory' && <DirectoryScreen />}
-        {activeTab === 'home' && homeSubScreen === 'marketplace' && <MarketplaceFeedScreen />}
+        {activeTab === 'home' && <MarketplaceFeedScreen />}
         {activeTab === 'rentals' && <RentalsFeedScreen />}
         {activeTab === 'gigs' && <GigsBoardScreen />}
         {activeTab === 'swap' && <SkillSwapScreen />}
         {activeTab === 'profile' && <ProfileScreen />}
       </View>
+
 
       {/* Shared Bottom Nav Bar */}
       <BottomNavBar />

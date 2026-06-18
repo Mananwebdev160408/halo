@@ -5,7 +5,7 @@ import { MapPin, ChevronDown, Layers } from 'lucide-react-native';
 import { useAppContext } from '../../context/app-context';
 
 export function HeaderBar() {
-  const { selectedHostel, setShowLocationModal, segment, setSegment } = useAppContext();
+  const { filterHostel, setShowLocationModal, segment, setSegment } = useAppContext();
 
   return (
     <SafeAreaView edges={['top']} className="bg-brand-charcoal border-b border-brand-border pb-3">
@@ -15,7 +15,7 @@ export function HeaderBar() {
             <Layers size={16} color="#DF9B31" />
           </View>
           <Text className="text-lg font-black text-white tracking-tight uppercase">
-            Campus Market
+            Halo
           </Text>
         </View>
 
@@ -24,7 +24,7 @@ export function HeaderBar() {
           className="flex-row items-center bg-brand-card border border-brand-border px-3 py-1.5 rounded-full"
         >
           <MapPin size={12} color="#DF9B31" />
-          <Text className="text-white text-xs font-extrabold ml-1.5 mr-1">{selectedHostel}</Text>
+          <Text className="text-white text-xs font-extrabold ml-1.5 mr-1">{filterHostel}</Text>
           <ChevronDown size={12} color="#71717A" />
         </TouchableOpacity>
       </View>

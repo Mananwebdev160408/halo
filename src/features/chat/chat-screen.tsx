@@ -51,7 +51,7 @@ export function ChatScreen() {
         </View>
         <View className="ml-3 flex-1 items-start">
           <Text className="text-white text-xs font-bold">{activeChat.itemName}</Text>
-          <Text className="text-zinc-550 text-[10px]">
+          <Text className="text-zinc-400 text-[10px]">
             ₹{activeChat.itemPrice.toLocaleString()} • {activeChat.itemType}
           </Text>
         </View>
@@ -70,7 +70,7 @@ export function ChatScreen() {
               >
                 <Text className={`text-sm font-semibold ${isMe ? 'text-black' : 'text-zinc-200'}`}>{msg.text}</Text>
               </View>
-              <Text className="text-[9px] text-zinc-650 mt-1">{msg.time}</Text>
+              <Text className="text-[9px] text-zinc-500 mt-1">{msg.time}</Text>
             </View>
           );
         })}

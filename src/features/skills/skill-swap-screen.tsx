@@ -26,7 +26,7 @@ export function SkillSwapScreen() {
       {/* Top greeting + Location / Filter */}
       <View className="flex-row justify-between items-center mb-4">
         <View className="items-start">
-          <Text className="text-[#121212]/75 text-xs font-semibold uppercase tracking-wider">Skill Swap</Text>
+          <Text className="text-[#121212]/75 text-xs font-semibold uppercase tracking-wider">Halo Swap</Text>
           <Text className="text-[#121212] text-lg font-black mt-0.5">Hello, {profileName || 'Mark'}!</Text>
         </View>
         <TouchableOpacity
@@ -79,7 +79,7 @@ export function SkillSwapScreen() {
             {/* Stuck inputs card */}
             <Card className="p-5 mb-6 bg-[#1c1c1e] border-brand-border/30 rounded-3xl">
               <Text className="text-white text-base font-extrabold mb-1 text-left">Stuck on something?</Text>
-              <Text className="text-zinc-550 text-[10px] mb-4 text-left font-semibold">
+              <Text className="text-zinc-400 text-[10px] mb-4 text-left font-semibold">
                 Trade your skills for academic or creative help.
               </Text>
 
@@ -130,7 +130,7 @@ export function SkillSwapScreen() {
                     <Image source={{ uri: exp.avatar }} className="w-8 h-8 rounded-full object-cover" />
                     <View className="ml-2.5 items-start">
                       <Text className="text-white text-xs font-bold">{exp.name}</Text>
-                      <Text className="text-zinc-555 text-[9px]">{exp.year}</Text>
+                      <Text className="text-zinc-400 text-[9px]">{exp.year}</Text>
                     </View>
                   </View>
                   <Badge label="Expert" variant="gold" className="px-2 py-0.5" />
@@ -182,7 +182,7 @@ export function SkillSwapScreen() {
         <View className="px-5">
           <Card className="mb-6 p-5 bg-[#1c1c1e] border-brand-border/30 rounded-3xl">
             <Text className="text-white text-base font-extrabold mb-1 text-left">Share Your Expertise</Text>
-            <Text className="text-zinc-550 text-[10px] mb-4 text-left leading-normal">
+            <Text className="text-zinc-400 text-[10px] mb-4 text-left leading-normal">
               List a new skill and help others while earning campus reputation points.
             </Text>
             <TouchableOpacity
@@ -222,10 +222,10 @@ export function SkillSwapScreen() {
                   <Image source={{ uri: item.avatar }} className="w-8 h-8 rounded-full object-cover" />
                   <View className="ml-2.5 items-start">
                     <Text className="text-white text-xs font-bold">{item.name}</Text>
-                    <Text className="text-zinc-550 text-[9px]">{item.hostel}</Text>
+                    <Text className="text-zinc-400 text-[9px]">{item.hostel}</Text>
                   </View>
                 </View>
-                <Text className="text-zinc-550 text-[10px]">{item.time}</Text>
+                <Text className="text-zinc-400 text-[10px]">{item.time}</Text>
               </View>
 
               <Text className="text-white text-sm font-extrabold mb-1 text-left">
@@ -234,7 +234,7 @@ export function SkillSwapScreen() {
               </Text>
 
               <View className="bg-brand-charcoal border border-brand-border px-3.5 py-2.5 rounded-xl mb-4 mt-2.5 items-start">
-                <Text className="text-zinc-550 text-[8px] uppercase font-extrabold tracking-wider text-left">
+                <Text className="text-zinc-400 text-[8px] uppercase font-extrabold tracking-wider text-left">
                   Willing to Trade:
                 </Text>
                 <Text className="text-brand-gold text-xs font-bold mt-1 uppercase text-left">
