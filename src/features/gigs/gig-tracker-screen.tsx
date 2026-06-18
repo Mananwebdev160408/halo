@@ -52,7 +52,10 @@ export function GigTrackerScreen() {
             </View>
             <Button
               label="Mark Completed"
-              onPress={() => alert('Delivery completed successfully!')}
+              onPress={() => {
+                alert('Delivery completed successfully!');
+                goBack();
+              }}
               variant="primary"
               className="py-2.5 px-4"
             />

@@ -77,7 +77,7 @@ export function ProfileSetupScreen() {
                 key={h}
                 onPress={() => setSelectedHostel(h)}
                 className={`px-4 py-2.5 rounded-full border ${
-                  active ? 'border-brand-gold bg-brand-gold/10' : 'border-brand-border bg-brand-card'
+                  active ? 'border-brand-gold bg-[#1F1A12]' : 'border-brand-border bg-brand-card'
                 }`}
               >
                 <Text className={`text-xs font-bold ${active ? 'text-brand-gold' : 'text-zinc-400'}`}>
@@ -100,7 +100,7 @@ export function ProfileSetupScreen() {
                 key={y}
                 onPress={() => setSelectedYear(y)}
                 className={`px-4 py-2.5 rounded-full border ${
-                  active ? 'border-brand-gold bg-brand-gold/10' : 'border-brand-border bg-brand-card'
+                  active ? 'border-brand-gold bg-[#1F1A12]' : 'border-brand-border bg-brand-card'
                 }`}
               >
                 <Text className={`text-xs font-bold ${active ? 'text-brand-gold' : 'text-zinc-400'}`}>
@@ -113,7 +113,7 @@ export function ProfileSetupScreen() {
 
         {/* Info card */}
         <Card className="flex-row items-center mb-6 p-4">
-          <View className="w-10 h-10 rounded-full bg-brand-gold/20 border border-brand-gold/30 items-center justify-center">
+          <View className="w-10 h-10 rounded-full bg-[#2E2415] border border-brand-gold items-center justify-center">
             <Check size={18} color="#DF9B31" />
           </View>
           <View className="ml-3 flex-1 items-start">

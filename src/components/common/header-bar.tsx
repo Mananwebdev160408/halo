@@ -34,7 +34,7 @@ export function HeaderBar() {
           <TouchableOpacity
             onPress={() => setSegment('need')}
             className={`flex-1 py-2 rounded-full items-center justify-center ${
-              segment === 'need' ? 'bg-brand-gray border border-brand-border/40 shadow' : ''
+              segment === 'need' ? 'bg-brand-gray border border-brand-border' : ''
             }`}
           >
             <Text className={`text-xs font-extrabold tracking-wider ${segment === 'need' ? 'text-brand-gold' : 'text-zinc-500'}`}>
@@ -45,7 +45,7 @@ export function HeaderBar() {
           <TouchableOpacity
             onPress={() => setSegment('provide')}
             className={`flex-1 py-2 rounded-full items-center justify-center ${
-              segment === 'provide' ? 'bg-brand-gray border border-brand-border/40 shadow' : ''
+              segment === 'provide' ? 'bg-brand-gray border border-brand-border' : ''
             }`}
           >
             <Text className={`text-xs font-extrabold tracking-wider ${segment === 'provide' ? 'text-brand-gold' : 'text-zinc-500'}`}>

@@ -12,7 +12,7 @@ export function EmailVerifyScreen() {
   return (
     <View className="flex-1 bg-brand-charcoal justify-center items-center px-6 w-full">
       <View className="items-center mb-8">
-        <View className="w-16 h-16 bg-brand-card border border-brand-border rounded-2xl items-center justify-center mb-4 shadow-xl">
+        <View className="w-16 h-16 bg-brand-card border border-brand-border rounded-2xl items-center justify-center mb-4">
           <Layers size={36} color="#DF9B31" />
         </View>
         <Text className="text-3xl font-black text-white tracking-tight text-center uppercase">
@@ -47,7 +47,7 @@ export function EmailVerifyScreen() {
         />
       </Card>
 
-      <View className="w-full mt-6 bg-brand-card/60 border border-brand-border px-4 py-3 rounded-2xl flex-row items-center">
+      <View className="w-full mt-6 bg-brand-card border border-brand-border px-4 py-3 rounded-2xl flex-row items-center">
         <Shield size={20} color="#DF9B31" />
         <Text className="text-[11px] text-zinc-400 ml-3 flex-1 leading-normal text-left">
           We only allow students from verified educational institutions to ensure a safe and trusted community.

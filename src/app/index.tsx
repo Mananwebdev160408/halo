@@ -27,6 +27,10 @@ import { LostFoundScreen } from '../features/lost-found/lost-found-screen';
 import { ClaimModal } from '../features/lost-found/claim-modal';
 import { ChatScreen } from '../features/chat/chat-screen';
 import { ProfileScreen } from '../features/profile/profile-screen';
+import { RentalManagerScreen } from '../features/rentals/rental-manager-screen';
+import { ExpertDashboardScreen } from '../features/skills/expert-dashboard-screen';
+import { ErrandsScreen } from '../features/gigs/errands-screen';
+import { GigTrackerScreen } from '../features/gigs/gig-tracker-screen';
 
 function AppContent() {
   const {
@@ -34,6 +38,7 @@ function AppContent() {
     setScreen,
     activeTab,
     homeSubScreen,
+    setShowPostNeedModal,
   } = useAppContext();
 
   // Render standalone/modal full screens
@@ -61,6 +66,18 @@ function AppContent() {
   if (screen === 'lost-found') {
     return <LostFoundScreen />;
   }
+  if (screen === 'rental-manager') {
+    return <RentalManagerScreen />;
+  }
+  if (screen === 'expert-dashboard') {
+    return <ExpertDashboardScreen />;
+  }
+  if (screen === 'errands') {
+    return <ErrandsScreen />;
+  }
+  if (screen === 'gig-tracker') {
+    return <GigTrackerScreen />;
+  }
 
   // Render main Dashboard
   return (
@@ -85,10 +102,14 @@ function AppContent() {
       {activeTab !== 'profile' && (
         <TouchableOpacity
           onPress={() => {
-            if (activeTab === 'home' || activeTab === 'rentals' || activeTab === 'gigs') {
+            if (activeTab === 'home') {
               setScreen('post-item');
+            } else if (activeTab === 'rentals') {
+              setScreen('rental-manager');
+            } else if (activeTab === 'gigs') {
+              setShowPostNeedModal(true);
             } else if (activeTab === 'swap') {
-              alert('Expert skill listing form opened.');
+              setScreen('expert-dashboard');
             }
           }}
           className="absolute bottom-20 right-5 w-12 h-12 bg-brand-gold rounded-full items-center justify-center shadow-lg border border-brand-gold/20 z-40"

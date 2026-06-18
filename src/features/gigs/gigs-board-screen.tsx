@@ -11,6 +11,18 @@ export function GigsBoardScreen() {
   if (segment === 'need') {
     return (
       <ScrollView className="flex-1 bg-brand-charcoal px-5 pt-4" showsVerticalScrollIndicator={false}>
+        {/* Errands Hub Link */}
+        <TouchableOpacity
+          onPress={() => setScreen('errands')}
+          className="mb-5 bg-brand-card border border-brand-border p-4 rounded-3xl flex-row items-center justify-between"
+        >
+          <View className="items-start">
+            <Text className="text-white text-xs font-bold">Need something done?</Text>
+            <Text className="text-zinc-500 text-[10px] mt-0.5">Post an errand request for hostellers</Text>
+          </View>
+          <Text className="text-brand-gold text-xs font-extrabold">Open Hub →</Text>
+        </TouchableOpacity>
+
         {/* Headline stats */}
         <View className="flex-row justify-between mb-5">
           <View className="flex-1 bg-brand-card border border-brand-border p-4 rounded-3xl mr-3">
@@ -110,8 +122,11 @@ export function GigsBoardScreen() {
           </View>
         </View>
 
-        <TouchableOpacity className="w-full bg-white py-3 rounded-xl items-center justify-center">
-          <Text className="text-black font-extrabold text-xs">I'm Heading Back →</Text>
+        <TouchableOpacity
+          onPress={() => setScreen('gig-tracker')}
+          className="w-full bg-white py-3 rounded-xl items-center justify-center"
+        >
+          <Text className="text-black font-extrabold text-xs">Track Active Delivery →</Text>
         </TouchableOpacity>
       </Card>
 

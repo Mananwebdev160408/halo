@@ -11,7 +11,11 @@ export type ScreenState =
   | 'rental-calendar'
   | 'chat-view'
   | 'post-item'
-  | 'lost-found';
+  | 'lost-found'
+  | 'rental-manager'
+  | 'expert-dashboard'
+  | 'errands'
+  | 'gig-tracker';
 
 export type TabState = 'home' | 'rentals' | 'gigs' | 'swap' | 'profile';
 export type HomeSubScreenState = 'directory' | 'marketplace';
@@ -106,6 +110,8 @@ interface AppContextType {
   handlePostNeed: () => void;
   handleSendMessage: () => void;
   handleClaimSubmit: () => void;
+  handlePublishRental: (title: string, pricePerDay: number, securityDeposit: number, category: string) => void;
+  handlePublishSkill: (teaching: string, wants: string) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -289,6 +295,43 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
     setShowClaimModal(false);
   };
 
+  const handlePublishRental = (title: string, pricePerDay: number, securityDeposit: number, category: string) => {
+    if (!title.trim()) {
+      Alert.alert('Error', 'Please enter a title');
+      return;
+    }
+    const newItem = {
+      id: `r_${Date.now()}`,
+      title,
+      pricePerDay,
+      securityDeposit,
+      hostel: selectedHostel,
+      status: 'Available Now',
+      category,
+      image: 'https://images.unsplash.com/photo-1571175432230-0190d154871e?w=500',
+    };
+    setRentalItems([newItem, ...rentalItems]);
+    Alert.alert('Success', `Listed "${title}" for rent!`);
+  };
+
+  const handlePublishSkill = (teaching: string, wants: string) => {
+    if (!teaching.trim() || !wants.trim()) {
+      Alert.alert('Error', 'Please fill out both teaching and wants fields');
+      return;
+    }
+    const newSkill = {
+      id: `s_${Date.now()}`,
+      name: profileName || 'Arjun Mehta',
+      year: selectedYear || '3rd Year, CSE',
+      rating: '5.0',
+      avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150',
+      teaching,
+      wants,
+    };
+    setSkillExperts([newSkill, ...skillExperts]);
+    Alert.alert('Success', `Shared your skill: ${teaching}!`);
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -373,6 +416,8 @@ export function AppContextProvider({ children }: { children: React.ReactNode }) 
         handlePostNeed,
         handleSendMessage,
         handleClaimSubmit,
+        handlePublishRental,
+        handlePublishSkill,
       }}
     >
       {children}

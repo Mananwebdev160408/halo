@@ -161,7 +161,10 @@ export function RentalsFeedScreen() {
         </Card>
       ))}
 
-      <TouchableOpacity className="w-full bg-brand-card border border-brand-border py-3.5 rounded-2xl items-center justify-center mt-4">
+      <TouchableOpacity
+        onPress={() => setScreen('rental-manager')}
+        className="w-full bg-brand-card border border-brand-border py-3.5 rounded-2xl items-center justify-center mt-4"
+      >
         <Text className="text-white font-bold text-xs">List a New Asset</Text>
       </TouchableOpacity>
     </ScrollView>

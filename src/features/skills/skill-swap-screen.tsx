@@ -111,7 +111,7 @@ export function SkillSwapScreen() {
           List a new skill and help others while earning campus reputation points.
         </Text>
         <TouchableOpacity
-          onPress={() => alert('List skill form opened')}
+          onPress={() => setScreen('expert-dashboard')}
           className="bg-brand-gold px-4 py-2.5 rounded-xl self-start flex-row items-center"
         >
           <Text className="text-black font-extrabold text-xs">List My Skill</Text>
