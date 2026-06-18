@@ -44,7 +44,7 @@ export function OtpVerifyScreen() {
   return (
     <KeyboardAvoidingView 
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      className="flex-1 bg-brand-charcoal"
+      className="flex-1 bg-[#7C3AED]"
     >
       <ScrollView 
         contentContainerStyle={{ flexGrow: 1 }} 
@@ -52,7 +52,7 @@ export function OtpVerifyScreen() {
         showsVerticalScrollIndicator={false}
       >
         {/* Top Half: Violet Accent Banner with Back Arrow */}
-        <View className="bg-[#7C3AED] items-center justify-center pt-24 pb-16 px-6 rounded-b-[40px] relative">
+        <View className="bg-[#7C3AED] items-center justify-center pt-24 pb-16 px-6 relative">
           <TouchableOpacity
             onPress={goBack}
             className="absolute top-16 left-6 w-10 h-10 bg-black/15 rounded-full items-center justify-center z-10"

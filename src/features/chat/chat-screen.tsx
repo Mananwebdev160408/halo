@@ -1,9 +1,36 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, TextInput, ScrollView, TouchableOpacity, Image, KeyboardAvoidingView, Platform } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ArrowLeft, Clock, Shield, Send, MessageSquare, Plus, Menu, Search, ChevronRight, X, Image as ImageIcon, User, ShoppingBag, Eye } from 'lucide-react-native';
-import { useAppContext } from '../../context/app-context';
-import { Card } from '../../components/ui/card';
+import {
+  ArrowLeft,
+  ChevronRight,
+  Clock,
+  Eye,
+  Image as ImageIcon,
+  Menu,
+  MessageSquare,
+  Plus,
+  Search,
+  Send,
+  Shield,
+  ShoppingBag,
+  User,
+  X,
+} from "lucide-react-native";
+import { useEffect, useRef, useState } from "react";
+import {
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
+import { Card } from "../../components/ui/card";
+import { useAppContext } from "../../context/app-context";
 
 export function ChatScreen() {
   const {
@@ -20,14 +47,14 @@ export function ChatScreen() {
   } = useAppContext();
 
   const insets = useSafeAreaInsets();
-  const [viewMode, setViewMode] = useState<'list' | 'detail'>('detail');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [viewMode, setViewMode] = useState<"list" | "detail">("detail");
+  const [searchQuery, setSearchQuery] = useState("");
   const [showSafetyBanner, setShowSafetyBanner] = useState(true);
   const scrollViewRef = useRef<ScrollView>(null);
 
   // Auto scroll to bottom in chat detail view
   useEffect(() => {
-    if (viewMode === 'detail') {
+    if (viewMode === "detail") {
       setTimeout(() => {
         scrollViewRef.current?.scrollToEnd({ animated: true });
       }, 150);
@@ -35,20 +62,21 @@ export function ChatScreen() {
   }, [viewMode, activeChat.messages]);
 
   // Extract all chats into a list
-  const chatList = Object.values(chats).filter((chat: any) => 
-    chat.partnerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    chat.itemName.toLowerCase().includes(searchQuery.toLowerCase())
+  const chatList = Object.values(chats).filter(
+    (chat: any) =>
+      chat.partnerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      chat.itemName.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   // Suggestions for typing (from mockup Screen 3)
-  const suggestions = ['"soon!"', 'soon! 😊', 'soona'];
+  const suggestions = ['"soon!"', "soon! 😊", "soona"];
 
-  if (viewMode === 'list') {
+  if (viewMode === "list") {
     return (
-      <View className="flex-1 bg-brand-charcoal w-full">
+      <View className="flex-1 bg-[#7C3AED] w-full">
         {/* Header Banner */}
-        <View 
-          className="bg-[#7C3AED] px-5 pb-6 rounded-b-[36px]"
+        <View
+          className="bg-[#7C3AED] px-5 pb-6"
           style={{ paddingTop: insets.top + 10 }}
         >
           {/* Top menu + chat status */}
@@ -63,7 +91,7 @@ export function ChatScreen() {
 
           {/* User Name */}
           <Text className="text-white/75 text-xs font-semibold uppercase tracking-wider text-left">
-            Hey, {profileName || 'Aman'} 👋
+            Hey, {profileName || "Aman"} 👋
           </Text>
           <Text className="text-white text-3xl font-black mt-0.5 text-left">
             Your Conversations
@@ -83,7 +111,7 @@ export function ChatScreen() {
         </View>
 
         {/* Conversations List Scrollable */}
-        <ScrollView 
+        <ScrollView
           className="flex-1 -mt-4 bg-brand-charcoal rounded-t-[32px] overflow-hidden"
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingTop: 20, paddingBottom: 40 }}
@@ -106,34 +134,45 @@ export function ChatScreen() {
                   key={chat.id}
                   onPress={() => {
                     setActiveChat(chat);
-                    setViewMode('detail');
+                    setViewMode("detail");
                   }}
                   className="bg-[#1E1E1E] border border-brand-border/60 p-4 rounded-2xl mb-3 flex-row items-center justify-between"
                 >
                   <View className="flex-row items-center flex-1 mr-3">
-                    <Image 
-                      source={{ uri: chat.partnerAvatar }} 
-                      className="w-12 h-12 rounded-full border border-brand-violet/20 object-cover" 
+                    <Image
+                      source={{ uri: chat.partnerAvatar }}
+                      className="w-12 h-12 rounded-full border border-brand-violet/20 object-cover"
                     />
                     <View className="ml-3 items-start flex-1">
-                      <Text className="text-white font-extrabold text-sm" numberOfLines={1}>
+                      <Text
+                        className="text-white font-extrabold text-sm"
+                        numberOfLines={1}
+                      >
                         {chat.partnerName}
                       </Text>
-                      <Text className="text-zinc-400 text-[10px] font-semibold mt-0.5" numberOfLines={1}>
+                      <Text
+                        className="text-zinc-400 text-[10px] font-semibold mt-0.5"
+                        numberOfLines={1}
+                      >
                         {chat.itemName} • ₹{chat.itemPrice.toLocaleString()}
                       </Text>
-                      <Text className="text-zinc-500 text-xs mt-1" numberOfLines={1}>
-                        {lastMsg ? lastMsg.text : 'No messages yet'}
+                      <Text
+                        className="text-zinc-500 text-xs mt-1"
+                        numberOfLines={1}
+                      >
+                        {lastMsg ? lastMsg.text : "No messages yet"}
                       </Text>
                     </View>
                   </View>
                   <View className="items-end justify-between h-11">
                     <Text className="text-zinc-500 text-[10px]">
-                      {chat.lastTime || '2:32 PM'}
+                      {chat.lastTime || "2:32 PM"}
                     </Text>
                     {chat.unreadCount > 0 && (
                       <View className="bg-[#EEB13D] w-5 h-5 rounded-full items-center justify-center">
-                        <Text className="text-black text-[10px] font-black">{chat.unreadCount}</Text>
+                        <Text className="text-black text-[10px] font-black">
+                          {chat.unreadCount}
+                        </Text>
                       </View>
                     )}
                   </View>
@@ -144,33 +183,43 @@ export function ChatScreen() {
         </ScrollView>
 
         {/* Mock Bottom Navigation Bar */}
-        <View 
+        <View
           className="bg-[#121212] border-t border-brand-border flex-row justify-around items-center w-full"
           style={{ paddingBottom: insets.bottom + 8, paddingTop: 10 }}
         >
           {[
-            { label: 'Home', icon: ShoppingBag, tab: 'home' },
-            { label: 'Explore', icon: Search, tab: 'home' },
-            { label: 'Sell', icon: Plus, tab: 'post-item' },
-            { label: 'Messages', icon: MessageSquare, tab: 'messages', active: true },
-            { label: 'Profile', icon: User, tab: 'profile' },
+            { label: "Home", icon: ShoppingBag, tab: "home" },
+            { label: "Explore", icon: Search, tab: "home" },
+            { label: "Sell", icon: Plus, tab: "post-item" },
+            {
+              label: "Messages",
+              icon: MessageSquare,
+              tab: "messages",
+              active: true,
+            },
+            { label: "Profile", icon: User, tab: "profile" },
           ].map((item, idx) => (
             <TouchableOpacity
               key={idx}
               onPress={() => {
-                if (item.tab === 'messages') {
-                  setViewMode('list');
-                } else if (item.tab === 'post-item') {
-                  setScreen('post-item');
+                if (item.tab === "messages") {
+                  setViewMode("list");
+                } else if (item.tab === "post-item") {
+                  setScreen("post-item");
                 } else {
-                  setScreen('dashboard');
+                  setScreen("dashboard");
                   setActiveTab(item.tab as any);
                 }
               }}
               className="items-center flex-1"
             >
-              <item.icon size={20} color={item.active ? '#7C3AED' : '#71717A'} />
-              <Text className={`text-[9px] font-bold mt-1 ${item.active ? 'text-[#7C3AED]' : 'text-zinc-500'}`}>
+              <item.icon
+                size={20}
+                color={item.active ? "#7C3AED" : "#71717A"}
+              />
+              <Text
+                className={`text-[9px] font-bold mt-1 ${item.active ? "text-[#7C3AED]" : "text-zinc-500"}`}
+              >
                 {item.label}
               </Text>
             </TouchableOpacity>
@@ -183,27 +232,36 @@ export function ChatScreen() {
   // viewMode === 'detail' (Chat Detail Screen)
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
       className="flex-1 bg-brand-charcoal"
     >
       {/* Header */}
-      <View 
+      <View
         className="bg-[#121212] border-b border-brand-border/40 px-4 pb-3.5 flex-row items-center justify-between w-full"
         style={{ paddingTop: insets.top + 10 }}
       >
         <View className="flex-row items-center flex-1">
-          <TouchableOpacity 
-            onPress={() => setViewMode('list')} 
+          <TouchableOpacity
+            onPress={() => setViewMode("list")}
             className="w-9 h-9 rounded-full bg-[#1C1C1E] border border-brand-border/30 items-center justify-center mr-3"
           >
             <ArrowLeft size={16} strokeWidth={1.6} color="#FFF" />
           </TouchableOpacity>
-          <Image source={{ uri: activeChat.partnerAvatar }} className="w-9 h-9 rounded-full object-cover border border-brand-violet/20" />
+          <Image
+            source={{ uri: activeChat.partnerAvatar }}
+            className="w-9 h-9 rounded-full object-cover border border-brand-violet/20"
+          />
           <View className="ml-3 items-start flex-1">
-            <Text className="text-white text-xs font-black tracking-tight" numberOfLines={1}>
+            <Text
+              className="text-white text-xs font-black tracking-tight"
+              numberOfLines={1}
+            >
               {activeChat.partnerName}
             </Text>
-            <Text className="text-zinc-400 text-[9px] font-semibold mt-0.5" numberOfLines={1}>
+            <Text
+              className="text-zinc-400 text-[9px] font-semibold mt-0.5"
+              numberOfLines={1}
+            >
               {activeChat.itemName} • ₹{activeChat.itemPrice.toLocaleString()}
             </Text>
           </View>
@@ -213,9 +271,11 @@ export function ChatScreen() {
         <View className="flex-row items-center">
           <View className="bg-brand-red/10 border border-brand-red/20 px-3 py-1.5 rounded-full flex-row items-center">
             <Clock size={10} strokeWidth={1.6} color="#E05A47" />
-            <Text className="text-brand-red text-[10px] font-mono font-black ml-1.5">{activeChat.timeLeft || '23:54:12'}</Text>
+            <Text className="text-brand-red text-[10px] font-mono font-black ml-1.5">
+              {activeChat.timeLeft || "23:54:12"}
+            </Text>
           </View>
-          <TouchableOpacity 
+          <TouchableOpacity
             onPress={() => alert(`Details for listing: ${activeChat.itemName}`)}
             className="w-9 h-9 rounded-full bg-[#1C1C1E] border border-brand-border/30 items-center justify-center ml-2.5"
           >
@@ -228,7 +288,12 @@ export function ChatScreen() {
       {showSafetyBanner && (
         <View className="bg-[#7C3AED]/5 border-y border-[#7C3AED]/15 px-4 py-2.5 flex-row items-center justify-between">
           <View className="flex-row items-center flex-1 mr-3">
-            <Shield size={12} strokeWidth={1.6} color="#7C3AED" className="flex-shrink-0" />
+            <Shield
+              size={12}
+              strokeWidth={1.6}
+              color="#7C3AED"
+              className="flex-shrink-0"
+            />
             <Text className="text-[#7C3AED] text-[9px] font-black ml-2.5 flex-1 text-left leading-normal">
               Safe Exchange: Meet in public places like the Library or Mess.
             </Text>
@@ -240,10 +305,10 @@ export function ChatScreen() {
       )}
 
       {/* Message History list */}
-      <ScrollView 
+      <ScrollView
         ref={scrollViewRef}
-        className="flex-1 px-4 w-full bg-brand-charcoal" 
-        contentContainerStyle={{ paddingBottom: 30, paddingTop: 15 }} 
+        className="flex-1 px-4 w-full bg-brand-charcoal"
+        contentContainerStyle={{ paddingBottom: 30, paddingTop: 15 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Today separator */}
@@ -252,28 +317,35 @@ export function ChatScreen() {
         </Text>
 
         {activeChat.messages.map((msg: any, i: number) => {
-          const isMe = msg.sender === 'me';
+          const isMe = msg.sender === "me";
           return (
-            <View key={i} className={`mb-4 max-w-[80%] ${isMe ? 'self-end items-end' : 'self-start items-start'}`}>
+            <View
+              key={i}
+              className={`mb-4 max-w-[80%] ${isMe ? "self-end items-end" : "self-start items-start"}`}
+            >
               <View
                 className={`px-4 py-3 rounded-[20px] ${
-                  isMe 
-                    ? 'bg-[#7C3AED] rounded-tr-[4px] shadow-sm' 
-                    : 'bg-[#1C1C1E] border border-brand-border/40 rounded-tl-[4px]'
+                  isMe
+                    ? "bg-[#7C3AED] rounded-tr-[4px] shadow-sm"
+                    : "bg-[#1C1C1E] border border-brand-border/40 rounded-tl-[4px]"
                 }`}
               >
-                <Text className={`text-xs font-semibold leading-relaxed ${isMe ? 'text-black' : 'text-zinc-200'}`}>
+                <Text
+                  className={`text-xs font-semibold leading-relaxed ${isMe ? "text-black" : "text-zinc-200"}`}
+                >
                   {msg.text}
                 </Text>
               </View>
-              
+
               <View className="flex-row items-center mt-1">
                 <Text className="text-[8px] text-zinc-500 font-medium mr-1.5">
                   {msg.time}
                 </Text>
                 {isMe && (
                   <View className="flex-row">
-                    <Text className="text-[9px] text-[#7C3AED] font-black">✓✓</Text>
+                    <Text className="text-[9px] text-[#7C3AED] font-black">
+                      ✓✓
+                    </Text>
                   </View>
                 )}
               </View>
@@ -285,20 +357,21 @@ export function ChatScreen() {
       {/* Suggestion Quick Replies (Screen 3 style) */}
       <View className="bg-brand-charcoal px-4 pt-1.5 flex-row space-x-2.5">
         {suggestions.map((sug, idx) => (
-          <TouchableOpacity 
+          <TouchableOpacity
             key={idx}
-            onPress={() => setChatMessage(sug.replace(/"/g, ''))}
+            onPress={() => setChatMessage(sug.replace(/"/g, ""))}
             className="bg-[#1C1C1E] border border-brand-border px-3.5 py-1.5 rounded-full"
           >
-            <Text className="text-zinc-400 text-[10px] font-bold">
-              {sug}
-            </Text>
+            <Text className="text-zinc-400 text-[10px] font-bold">{sug}</Text>
           </TouchableOpacity>
         ))}
       </View>
 
       {/* Bottom Send Controls */}
-      <SafeAreaView edges={['bottom']} className="bg-brand-charcoal border-t border-brand-border/40 px-4 pt-3 pb-2 w-full">
+      <SafeAreaView
+        edges={["bottom"]}
+        className="bg-brand-charcoal border-t border-brand-border/40 px-4 pt-3 pb-2 w-full"
+      >
         <View className="flex-row items-center w-full">
           <View className="flex-1 bg-[#1C1C1E] border border-brand-border/30 rounded-2xl px-3.5 py-1 flex-row items-center mr-3">
             <TouchableOpacity className="mr-2.5 w-6 h-6 rounded-full bg-brand-charcoal items-center justify-center">
@@ -311,8 +384,8 @@ export function ChatScreen() {
               onChangeText={setChatMessage}
               className="flex-1 text-white text-xs py-2 h-full text-left"
             />
-            <TouchableOpacity 
-              onPress={() => alert('Attachments are disabled in this demo.')}
+            <TouchableOpacity
+              onPress={() => alert("Attachments are disabled in this demo.")}
               className="ml-2.5"
             >
               <ImageIcon size={14} color="#71717A" />

@@ -1,25 +1,31 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
-import { ArrowRight, Zap, Mail, Shield } from 'lucide-react-native';
-import { useAppContext } from '../../context/app-context';
-import { Button } from '../../components/ui/button';
-import { Input } from '../../components/ui/input';
+import { ArrowRight, Mail, Zap } from "lucide-react-native";
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { Button } from "../../components/ui/button";
+import { Input } from "../../components/ui/input";
+import { useAppContext } from "../../context/app-context";
 
 export function EmailVerifyScreen() {
   const { email, setEmail, handleSendEmail, setScreen } = useAppContext();
 
   return (
-    <KeyboardAvoidingView 
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      className="flex-1 bg-brand-charcoal"
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      className="flex-1 bg-[#7C3AED]"
     >
-      <ScrollView 
-        contentContainerStyle={{ flexGrow: 1 }} 
+      <ScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
         bounces={false}
         showsVerticalScrollIndicator={false}
       >
         {/* Top Half: Violet Accent Banner */}
-        <View className="bg-[#7C3AED] items-center justify-center pt-20 pb-16 px-6 rounded-b-[40px]">
+        <View className="bg-[#7C3AED] items-center justify-center pt-20 pb-16 px-6">
           <View className="w-16 h-16 bg-white rounded-3xl items-center justify-center shadow-lg mb-5">
             <Zap size={32} color="#000" strokeWidth={2.5} />
           </View>
@@ -27,7 +33,8 @@ export function EmailVerifyScreen() {
             Welcome to{"\n"}Campus Market
           </Text>
           <Text className="text-white/75 text-xs font-semibold text-center mt-3 max-w-[280px] leading-relaxed">
-            The exclusive marketplace, gig-work, and skill-swap hub for your hostel life.
+            The exclusive marketplace, gig-work, and skill-swap hub for your
+            hostel life.
           </Text>
         </View>
 
@@ -63,13 +70,17 @@ export function EmailVerifyScreen() {
           {/* Divider */}
           <View className="flex-row items-center my-8">
             <View className="flex-1 h-[1px] bg-brand-border/40" />
-            <Text className="text-zinc-600 text-[10px] font-black tracking-widest mx-4">OR</Text>
+            <Text className="text-zinc-600 text-[10px] font-black tracking-widest mx-4">
+              OR
+            </Text>
             <View className="flex-1 h-[1px] bg-brand-border/40" />
           </View>
 
           {/* Google Button */}
-          <TouchableOpacity 
-            onPress={() => alert('Google authentication is not configured in this demo.')}
+          <TouchableOpacity
+            onPress={() =>
+              alert("Google authentication is not configured in this demo.")
+            }
             className="w-full bg-[#1E1E1E] border border-brand-border py-4 rounded-2xl flex-row items-center justify-center mb-8"
           >
             {/* Custom Google colorful 'G' */}
@@ -91,7 +102,7 @@ export function EmailVerifyScreen() {
             <Text className="text-zinc-500 text-xs font-semibold">
               Don't have an account?
             </Text>
-            <TouchableOpacity onPress={() => setScreen('auth-profile')}>
+            <TouchableOpacity onPress={() => setScreen("auth-profile")}>
               <Text className="text-[#7C3AED] text-xs font-black ml-1.5">
                 Sign up
               </Text>
