@@ -17,7 +17,7 @@ export function EmailVerifyScreen() {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : "height"}
-      className="flex-1 bg-[#F2AA42]"
+      className="flex-1 bg-brand-amber"
     >
       <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
@@ -25,7 +25,7 @@ export function EmailVerifyScreen() {
         showsVerticalScrollIndicator={false}
       >
         {/* Top Half: Amber Accent Banner */}
-        <View className="bg-[#F2AA42] items-center justify-center pt-20 pb-16 px-6">
+        <View className="bg-brand-amber items-center justify-center pt-20 pb-16 px-6">
           <View className="w-16 h-16 bg-white rounded-3xl items-center justify-center shadow-lg mb-5">
             <Zap size={32} color="#000" strokeWidth={2.5} />
           </View>
@@ -63,7 +63,7 @@ export function EmailVerifyScreen() {
             label="Continue"
             onPress={handleSendEmail}
             icon={<ArrowRight size={16} color="#000" />}
-            className="w-full bg-[#F2AA42] border-[#F2AA42]"
+            className="w-full bg-brand-amber border-brand-amber"
             textClassName="text-black font-extrabold"
           />
 
@@ -103,7 +103,7 @@ export function EmailVerifyScreen() {
               Don't have an account?
             </Text>
             <TouchableOpacity onPress={() => setScreen("auth-profile")}>
-              <Text className="text-[#F2AA42] text-xs font-black ml-1.5">
+              <Text className="text-brand-amber text-xs font-black ml-1.5">
                 Sign up
               </Text>
             </TouchableOpacity>

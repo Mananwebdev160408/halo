@@ -67,7 +67,7 @@ export function MarketplaceFeedScreen() {
 
   // Common Header Panel
   const renderAmberHeader = (headline: string) => (
-    <View className="bg-[#F2AA42] px-5 pb-8" style={{ paddingTop: insets.top + 10 }}>
+    <View className="bg-brand-amber px-5 pb-8" style={{ paddingTop: insets.top + 10 }}>
       {/* Top greeting + Location / Filter */}
       <View className="flex-row justify-between items-center">
         <Text className="text-neutral-800 text-base font-medium">
@@ -111,7 +111,7 @@ export function MarketplaceFeedScreen() {
 
   if (segment === 'need') {
     return (
-      <View className="flex-1 w-full bg-[#F2AA42]">
+      <View className="flex-1 w-full bg-brand-amber">
         {renderAmberHeader('Discover marketplace')}
 
         {/* Dark container scrolling below */}
@@ -212,7 +212,7 @@ export function MarketplaceFeedScreen() {
   ];
 
   return (
-    <View className="flex-1 bg-[#F2AA42]">
+    <View className="flex-1 bg-brand-amber">
       {renderAmberHeader('Seller Dashboard')}
       
       {/* Dark container scrolling below */}

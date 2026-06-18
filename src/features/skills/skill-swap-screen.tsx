@@ -28,7 +28,7 @@ export function SkillSwapScreen() {
 
   // Common Header Panel
   const renderAmberHeader = (headline: string) => (
-    <View className="bg-[#F2AA42] px-5 pb-8" style={{ paddingTop: insets.top + 10 }}>
+    <View className="bg-brand-amber px-5 pb-8" style={{ paddingTop: insets.top + 10 }}>
       {/* Top greeting + Location / Filter */}
       <View className="flex-row justify-between items-center">
         <Text className="text-neutral-800 text-base font-medium">
@@ -71,7 +71,7 @@ export function SkillSwapScreen() {
 
   if (segment === 'need') {
     return (
-      <View className="flex-1 bg-[#F2AA42]">
+      <View className="flex-1 bg-brand-amber">
         {renderAmberHeader('Discover skill swaps')}
 
         {/* Dark container scrolling below */}
@@ -175,7 +175,7 @@ export function SkillSwapScreen() {
 
   // Provider View (Expert Dash Mode)
   return (
-    <View className="flex-1 bg-[#F2AA42]">
+    <View className="flex-1 bg-brand-amber">
       {renderAmberHeader('My Swap Matches')}
 
       {/* Dark container scrolling below */}

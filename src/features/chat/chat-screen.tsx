@@ -73,10 +73,10 @@ export function ChatScreen() {
 
   if (viewMode === "list") {
     return (
-      <View className="flex-1 bg-[#F2AA42] w-full">
+      <View className="flex-1 bg-brand-amber w-full">
         {/* Header Banner */}
         <View
-          className="bg-[#F2AA42] px-5 pb-6"
+          className="bg-brand-amber px-5 pb-6"
           style={{ paddingTop: insets.top + 10 }}
         >
           {/* Top menu + chat status */}
@@ -220,7 +220,7 @@ export function ChatScreen() {
                 color={item.active ? "#F2AA42" : "#71717A"}
               />
               <Text
-                className={`text-[9px] font-bold mt-1 ${item.active ? "text-[#F2AA42]" : "text-zinc-500"}`}
+                className={`text-[9px] font-bold mt-1 ${item.active ? "text-brand-amber" : "text-zinc-500"}`}
               >
                 {item.label}
               </Text>
@@ -288,7 +288,7 @@ export function ChatScreen() {
 
       {/* Safety Warning closable banner */}
       {showSafetyBanner && (
-        <View className="bg-[#F2AA42]/5 border-y border-[#F2AA42]/15 px-4 py-2.5 flex-row items-center justify-between">
+        <View className="bg-brand-amber/5 border-y border-brand-amber/15 px-4 py-2.5 flex-row items-center justify-between">
           <View className="flex-row items-center flex-1 mr-3">
             <Shield
               size={12}
@@ -296,7 +296,7 @@ export function ChatScreen() {
               color="#F2AA42"
               className="flex-shrink-0"
             />
-            <Text className="text-[#F2AA42] text-[9px] font-black ml-2.5 flex-1 text-left leading-normal">
+            <Text className="text-brand-amber text-[9px] font-black ml-2.5 flex-1 text-left leading-normal">
               Safe Exchange: Meet in public places like the Library or Mess.
             </Text>
           </View>
@@ -330,7 +330,7 @@ export function ChatScreen() {
               <View
                 className={`px-4 py-3 rounded-[20px] ${
                   isMe
-                    ? "bg-[#F2AA42] rounded-tr-[4px] shadow-sm"
+                    ? "bg-brand-amber rounded-tr-[4px] shadow-sm"
                     : "bg-[#1C1C1E] border border-brand-border/40 rounded-tl-[4px]"
                 }`}
               >
@@ -347,7 +347,7 @@ export function ChatScreen() {
                 </Text>
                 {isMe && (
                   <View className="flex-row">
-                    <Text className="text-[9px] text-[#F2AA42] font-black">
+                    <Text className="text-[9px] text-brand-amber font-black">
                       ✓✓
                     </Text>
                   </View>
@@ -397,7 +397,7 @@ export function ChatScreen() {
           </View>
           <TouchableOpacity
             onPress={handleSendMessage}
-            className="w-9 h-9 bg-[#F2AA42] rounded-xl items-center justify-center shadow-lg border border-[#F2AA42]/15"
+            className="w-9 h-9 bg-brand-amber rounded-xl items-center justify-center shadow-lg border border-brand-amber/15"
           >
             <Send size={14} strokeWidth={1.6} color="#000" />
           </TouchableOpacity>

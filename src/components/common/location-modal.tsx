@@ -168,7 +168,7 @@ export function LocationModal() {
           </TouchableOpacity>
           <TouchableOpacity
             onPress={handleApply}
-            className="flex-1 bg-[#F2AA42] py-3 rounded-xl items-center justify-center"
+            className="flex-1 bg-brand-amber py-3 rounded-xl items-center justify-center"
           >
             <Text className="text-black font-black text-xs">Apply Filters</Text>
           </TouchableOpacity>

@@ -44,7 +44,7 @@ export function OtpVerifyScreen() {
   return (
     <KeyboardAvoidingView 
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      className="flex-1 bg-[#F2AA42]"
+      className="flex-1 bg-brand-amber"
     >
       <ScrollView 
         contentContainerStyle={{ flexGrow: 1 }} 
@@ -52,7 +52,7 @@ export function OtpVerifyScreen() {
         showsVerticalScrollIndicator={false}
       >
         {/* Top Half: Amber Accent Banner with Back Arrow */}
-        <View className="bg-[#F2AA42] items-center justify-center pt-24 pb-16 px-6 relative">
+        <View className="bg-brand-amber items-center justify-center pt-24 pb-16 px-6 relative">
           <TouchableOpacity
             onPress={goBack}
             className="absolute top-16 left-6 w-10 h-10 bg-black/10 rounded-full items-center justify-center z-10"
@@ -107,11 +107,11 @@ export function OtpVerifyScreen() {
                 <View
                   key={index}
                   className={`w-14 h-14 border rounded-xl items-center justify-center bg-[#1E1E1E] transition-all ${
-                    isFocused ? 'border-[#F2AA42] border-2 shadow-sm' : 'border-brand-border'
+                    isFocused ? 'border-brand-amber border-2 shadow-sm' : 'border-brand-border'
                   }`}
                 >
                   {isFocused ? (
-                    <Text className="text-[#F2AA42] text-xl font-black">|</Text>
+                    <Text className="text-brand-amber text-xl font-black">|</Text>
                   ) : (
                     <Text className="text-white text-lg font-bold">{char}</Text>
                   )}
@@ -132,7 +132,7 @@ export function OtpVerifyScreen() {
             ) : (
               <TouchableOpacity onPress={handleResend} className="flex-row items-center space-x-1.5">
                 <RotateCcw size={12} color="#F2AA42" />
-                <Text className="text-[#F2AA42] text-xs font-black">
+                <Text className="text-brand-amber text-xs font-black">
                   Resend Code Now
                 </Text>
               </TouchableOpacity>
@@ -144,7 +144,7 @@ export function OtpVerifyScreen() {
             label="Verify & Continue"
             onPress={handleVerifyOtp}
             icon={<ArrowRight size={16} color="#000" />}
-            className="w-full bg-[#F2AA42] border-[#F2AA42] mb-8"
+            className="w-full bg-brand-amber border-brand-amber mb-8"
             textClassName="text-black font-extrabold"
             disabled={code.length !== 4}
           />

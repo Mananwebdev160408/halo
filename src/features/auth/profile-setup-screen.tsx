@@ -27,7 +27,7 @@ export function ProfileSetupScreen() {
   return (
     <KeyboardAvoidingView 
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      className="flex-1 bg-[#F2AA42]"
+      className="flex-1 bg-brand-amber"
     >
       <ScrollView 
         className="flex-1 w-full" 
@@ -36,7 +36,7 @@ export function ProfileSetupScreen() {
         contentContainerStyle={{ flexGrow: 1 }}
       >
         {/* Top Half: Amber Accent Banner with Back Arrow */}
-        <View className="bg-[#F2AA42] items-center justify-center pt-24 pb-16 px-6 relative">
+        <View className="bg-brand-amber items-center justify-center pt-24 pb-16 px-6 relative">
           <TouchableOpacity
             onPress={goBack}
             className="absolute top-16 left-6 w-10 h-10 bg-black/10 rounded-full items-center justify-center z-10"
@@ -94,10 +94,10 @@ export function ProfileSetupScreen() {
                   key={h}
                   onPress={() => setSelectedHostel(h)}
                   className={`px-4 py-2 rounded-full border ${
-                    active ? 'border-[#F2AA42] bg-[#F2AA42]/10 border-2' : 'border-brand-border bg-[#1E1E1E]'
+                    active ? 'border-brand-amber bg-brand-amber/10 border-2' : 'border-brand-border bg-[#1E1E1E]'
                   }`}
                 >
-                  <Text className={`text-xs font-bold ${active ? 'text-[#F2AA42] font-black' : 'text-zinc-400'}`}>
+                  <Text className={`text-xs font-bold ${active ? 'text-brand-amber font-black' : 'text-zinc-400'}`}>
                     {h}
                   </Text>
                 </TouchableOpacity>
@@ -117,10 +117,10 @@ export function ProfileSetupScreen() {
                   key={y}
                   onPress={() => setSelectedYear(y)}
                   className={`px-4 py-2 rounded-full border ${
-                    active ? 'border-[#F2AA42] bg-[#F2AA42]/10 border-2' : 'border-brand-border bg-[#1E1E1E]'
+                    active ? 'border-brand-amber bg-brand-amber/10 border-2' : 'border-brand-border bg-[#1E1E1E]'
                   }`}
                 >
-                  <Text className={`text-xs font-bold ${active ? 'text-[#F2AA42] font-black' : 'text-zinc-400'}`}>
+                  <Text className={`text-xs font-bold ${active ? 'text-brand-amber font-black' : 'text-zinc-400'}`}>
                     {y}
                   </Text>
                 </TouchableOpacity>
@@ -130,7 +130,7 @@ export function ProfileSetupScreen() {
 
           {/* Verified Email Card */}
           <View className="flex-row items-center mb-8 p-4 bg-[#1E1E1E] border border-brand-border rounded-2xl">
-            <View className="w-9 h-9 rounded-full bg-[#F2AA42]/10 border border-[#F2AA42]/30 items-center justify-center">
+            <View className="w-9 h-9 rounded-full bg-brand-amber/10 border border-brand-amber/30 items-center justify-center">
               <Check size={18} color="#F2AA42" />
             </View>
             <View className="ml-3 flex-1 items-start">
@@ -144,7 +144,7 @@ export function ProfileSetupScreen() {
             label="Create Account"
             onPress={handleCreateProfile}
             icon={<ArrowRight size={16} color="#000" />}
-            className="w-full bg-[#F2AA42] border-[#F2AA42] mb-8"
+            className="w-full bg-brand-amber border-brand-amber mb-8"
             textClassName="text-black font-extrabold"
           />
 
@@ -152,8 +152,8 @@ export function ProfileSetupScreen() {
           <View className="mt-auto items-center">
             <Text className="text-[10px] text-zinc-500 text-center leading-normal">
               By creating an account, you agree to our{"\n"}
-              <Text className="text-[#F2AA42] font-bold">Terms of Service</Text> and{" "}
-              <Text className="text-[#F2AA42] font-bold">Privacy Policy</Text>
+              <Text className="text-brand-amber font-bold">Terms of Service</Text> and{" "}
+              <Text className="text-brand-amber font-bold">Privacy Policy</Text>
             </Text>
           </View>
         </View>

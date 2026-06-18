@@ -68,10 +68,10 @@ export function DirectoryScreen() {
   ];
 
   return (
-    <View className="flex-1 bg-[#F2AA42]">
+    <View className="flex-1 bg-brand-amber">
       {/* Top Amber Panel */}
       <View
-        className="bg-[#F2AA42] px-5 pb-8"
+        className="bg-brand-amber px-5 pb-8"
         style={{ paddingTop: insets.top + 10 }}
       >
         {/* Top greeting + Location / Filter */}
