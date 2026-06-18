@@ -4,7 +4,7 @@
 
 :root {
   --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
+    Arimo, Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
     Segoe UI Symbol, Noto Color Emoji;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
@@ -14,4 +14,27 @@
 
 html, body {
   scroll-behavior: smooth;
+}
+
+/* Global Arimo Font Configuration for Native Elements */
+text, textinput, TextInput {
+  font-family: Arimo-Regular;
+}
+
+.font-normal {
+  font-family: Arimo-Regular;
+}
+
+.font-medium {
+  font-family: Arimo-Medium;
+}
+
+.font-semibold {
+  font-family: Arimo-SemiBold;
+}
+
+.font-bold,
+.font-extrabold,
+.font-black {
+  font-family: Arimo-Bold;
 }

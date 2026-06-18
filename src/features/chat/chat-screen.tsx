@@ -1,5 +1,6 @@
 import {
   ArrowLeft,
+  CheckCheck,
   ChevronRight,
   Clock,
   Eye,
@@ -9,6 +10,7 @@ import {
   Plus,
   Search,
   Send,
+  Settings,
   Shield,
   ShoppingBag,
   User,
@@ -31,6 +33,26 @@ import {
 } from "react-native-safe-area-context";
 import { Card } from "../../components/ui/card";
 import { useAppContext } from "../../context/app-context";
+
+const isNegotiation = (text: string) => {
+  const lowercase = text.toLowerCase();
+  return (
+    lowercase.includes("₹") ||
+    lowercase.includes("rs.") ||
+    lowercase.includes("rs ") ||
+    lowercase.includes("price") ||
+    lowercase.includes("offer") ||
+    lowercase.includes("negotiate") ||
+    lowercase.includes("negotiable") ||
+    lowercase.includes("deal") ||
+    (/\d+/.test(text) &&
+      (lowercase.includes("do") ||
+        lowercase.includes("firm") ||
+        lowercase.includes("fixed") ||
+        lowercase.includes("instead") ||
+        lowercase.includes("off")))
+  );
+};
 
 export function ChatScreen() {
   const {
@@ -322,53 +344,72 @@ export function ChatScreen() {
 
         {activeChat.messages.map((msg: any, i: number) => {
           const isMe = msg.sender === "me";
+          const isNegotiationMsg = isNegotiation(msg.text);
           return (
             <View
               key={i}
-              className={`mb-4 max-w-[80%] ${isMe ? "self-end items-end" : "self-start items-start"}`}
+              className={`flex-row items-center w-full mb-4.5 ${
+                isMe ? "justify-end" : "justify-start"
+              }`}
             >
-              <View
-                className={`px-4 py-3 rounded-[20px] ${
-                  isMe
-                    ? "bg-brand-amber rounded-tr-[4px] shadow-sm"
-                    : "bg-[#1C1C1E] border border-brand-border/40 rounded-tl-[4px]"
-                }`}
-              >
-                <Text
-                  className={`text-xs font-semibold leading-relaxed ${isMe ? "text-black" : "text-zinc-200"}`}
+              <View className={`max-w-[78%] ${isMe ? "items-end" : "items-start"}`}>
+                <View
+                  className={`px-4.5 py-3 rounded-[22px] ${
+                    isMe
+                      ? "bg-brand-amber rounded-tr-[4px] shadow-sm"
+                      : "bg-brand-card border border-brand-border/30 rounded-tl-[4px]"
+                  }`}
                 >
-                  {msg.text}
-                </Text>
+                  <Text
+                    className={`text-[13px] font-medium leading-relaxed ${
+                      isMe ? "text-black" : "text-zinc-200"
+                    }`}
+                  >
+                    {msg.text}
+                  </Text>
+                </View>
+
+                <View className="flex-row items-center mt-1.5 px-1 space-x-1.5">
+                  <Text className="text-[8px] text-zinc-500 font-medium">
+                    {msg.time}
+                  </Text>
+                  {isMe && (
+                    <CheckCheck size={11} color="#f2a941" strokeWidth={2.5} />
+                  )}
+                </View>
               </View>
 
-              <View className="flex-row items-center mt-1">
-                <Text className="text-[8px] text-zinc-500 font-medium mr-1.5">
-                  {msg.time}
-                </Text>
-                {isMe && (
-                  <View className="flex-row">
-                    <Text className="text-[9px] text-brand-amber font-black">
-                      ✓✓
-                    </Text>
-                  </View>
-                )}
-              </View>
+              {isNegotiationMsg && (
+                <TouchableOpacity
+                  onPress={() => alert("Quick Offer options: Accept ₹1,000 | Counter | Decline")}
+                  className="w-9 h-9 rounded-full bg-brand-card border border-brand-border/40 items-center justify-center ml-2.5 shadow-md"
+                >
+                  <Settings size={14} color="#71717A" strokeWidth={1.8} />
+                </TouchableOpacity>
+              )}
             </View>
           );
         })}
       </ScrollView>
 
       {/* Suggestion Quick Replies (Screen 3 style) */}
-      <View className="bg-brand-charcoal px-4 pt-1.5 flex-row space-x-2.5">
-        {suggestions.map((sug, idx) => (
-          <TouchableOpacity
-            key={idx}
-            onPress={() => setChatMessage(sug.replace(/"/g, ""))}
-            className="bg-[#1C1C1E] border border-brand-border px-3.5 py-1.5 rounded-full"
-          >
-            <Text className="text-zinc-400 text-[10px] font-bold">{sug}</Text>
-          </TouchableOpacity>
-        ))}
+      <View className="bg-brand-charcoal py-1 w-full">
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          className="flex-row px-4"
+          contentContainerStyle={{ paddingRight: 32, gap: 10 }}
+        >
+          {suggestions.map((sug, idx) => (
+            <TouchableOpacity
+              key={idx}
+              onPress={() => setChatMessage(sug.replace(/"/g, ""))}
+              className="bg-brand-card border border-brand-border px-4 py-2 rounded-full"
+            >
+              <Text className="text-zinc-400 text-[11px] font-bold">{sug}</Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
       </View>
 
       {/* Bottom Send Controls */}
@@ -377,33 +418,33 @@ export function ChatScreen() {
         className="bg-brand-charcoal border-t border-brand-border/40 px-4 pt-3 pb-2 w-full"
       >
         <View className="flex-row items-center w-full">
-          <View className="flex-1 bg-[#1C1C1E] border border-brand-border/30 rounded-2xl px-3.5 py-1 flex-row items-center mr-3">
-            <TouchableOpacity className="mr-2.5 w-6 h-6 rounded-full bg-brand-charcoal items-center justify-center">
-              <Plus size={14} strokeWidth={1.6} color="#71717A" />
+          <View className="flex-1 bg-brand-card border border-brand-border/40 rounded-[24px] px-3.5 py-1.5 flex-row items-center mr-3 h-12">
+            <TouchableOpacity className="w-7 h-7 rounded-full bg-brand-charcoal/85 items-center justify-center mr-2">
+              <Plus size={15} strokeWidth={2.2} color="#71717A" />
             </TouchableOpacity>
             <TextInput
               placeholder="Type a message..."
               placeholderTextColor="#52525B"
               value={chatMessage}
               onChangeText={setChatMessage}
-              className="flex-1 text-white text-xs py-2 h-full text-left"
+              className="flex-1 text-white text-[13px] py-1 h-full text-left"
             />
             <TouchableOpacity
               onPress={() => alert("Attachments are disabled in this demo.")}
-              className="ml-2.5"
+              className="ml-2.5 p-1"
             >
-              <ImageIcon size={14} color="#71717A" />
+              <ImageIcon size={16} color="#71717A" />
             </TouchableOpacity>
           </View>
           <TouchableOpacity
             onPress={handleSendMessage}
-            className="w-9 h-9 bg-brand-amber rounded-xl items-center justify-center shadow-lg border border-brand-amber/15"
+            className="w-11 h-11 bg-brand-amber rounded-full items-center justify-center shadow-lg border border-brand-amber/25 flex-shrink-0"
           >
-            <Send size={14} strokeWidth={1.6} color="#000" />
+            <Send size={16} strokeWidth={2.5} color="#000" />
           </TouchableOpacity>
         </View>
 
-        <Text className="text-zinc-600 text-[9px] text-center mt-2">
+        <Text className="text-zinc-600 text-[9px] text-center mt-2.5">
           Messages disappear after 24 hours of inactivity.
         </Text>
       </SafeAreaView>
